@@ -17,8 +17,9 @@ Each one has its own folder, named after its path, its number and its lesson:
 The paths are `dotnet`, `angular`, `php` and `symfony`.
 A checkpoint is complete: it builds and passes its tests without any other folder.
 
-No checkpoint is published yet.
-The first one comes with the course on C# types.
+Path | Lesson                             | What it adds
+-----|------------------------------------|------------------------------------
+.NET | [C# types](dotnet/01-csharp-types) | The rules of the maze, in a library
 
 ## Starting a lesson
 

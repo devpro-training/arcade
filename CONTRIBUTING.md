@@ -20,4 +20,5 @@ A checkpoint is the result of a course, so its code and the text of the course s
 
 ## Pipeline
 
-The pipeline checks the Markdown and YAML files on each pull request.
+The pipeline checks the Markdown and YAML files on each pull request, then the format, the build and the tests of each checkpoint.
+A new checkpoint has its own job in `.github/workflows/ci.yml`, so a failure names its lesson.

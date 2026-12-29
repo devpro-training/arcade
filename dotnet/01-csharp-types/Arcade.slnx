@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Arcade.Game.Tests/Arcade.Game.Tests.csproj" />
+  <Project Path="Arcade.Game/Arcade.Game.csproj" />
+  <Project Path="Arcade.Terminal/Arcade.Terminal.csproj" />
+</Solution>

@@ -1,0 +1,14 @@
+# IstarCI configuration, read from the root of the repository.
+
+runner:
+  image: ghcr.io/devpro/ubuntu-node:latest
+  images:
+    "dotnet-*": ghcr.io/devpro/ubuntu-dotnet:latest
+
+workflow:
+  onDisallowedAction: fail
+  allowedActions:
+    - actions/*
+    - github/*
+    - docker/*
+    - devpro/github-workflow-parts/*
