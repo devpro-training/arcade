@@ -17,7 +17,7 @@ The paths `angular`, `php` and `symfony` come with their first course.
 
 ## Lessons
 
-Each lesson is one pull request, and a tag marks the code at its end.
+Each lesson ends with a commit, and a tag marks it.
 The name of a tag has the path, the number and the subject of the lesson.
 
 Tag                      | What the lesson adds

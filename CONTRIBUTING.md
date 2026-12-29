@@ -9,14 +9,12 @@ A lesson is the result of a course, so its code and the text of the course say t
 3. Pin each new tool and package to an exact version.
 4. Run the tests.
 5. Add the tag and the subject of the lesson to the [README](README.md).
-6. Create the pull request.
+6. Commit the lesson, and create the pull request, which can hold several lessons.
 
-After the merge, the owner puts the tag on `main`:
+The owner puts the tag on the last commit of the lesson, when the pipeline has passed on it:
 
 ```bash
-git switch main
-git pull
-git tag <path>-<number>-<subject>
+git tag <path>-<number>-<subject> <commit>
 git push origin <path>-<number>-<subject>
 ```
 

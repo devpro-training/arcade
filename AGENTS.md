@@ -32,8 +32,9 @@ Linux or WSL2 and `bash`, then the SDK of the path that changes: .NET, Node.js o
 
 - **The `main` branch is a normal codebase.**
   It has the current code of each path, in `dotnet`, `angular`, `php` and `symfony`, with no copy of an older lesson.
-- **A lesson is one feature branch and one pull request.**
-  The owner merges it, then puts the tag `<path>-<number>-<subject>` on `main`, such as `dotnet-01-csharp-types`.
+- **A lesson ends with a commit, and the tag `<path>-<number>-<subject>` marks it.**
+  A branch and its pull request can hold several lessons, so the tag points to the commit of the lesson, on the branch or on `main`.
+  The owner pushes the tags.
 - **A published tag never moves, and the history is never rewritten.**
   A course downloads the code of a tag, so a tag that moves changes a course that nobody tested again.
 - **A fix goes to `main`, and an old lesson that needs it gets a new tag.**
