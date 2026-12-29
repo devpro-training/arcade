@@ -26,6 +26,7 @@ Tag                           | What the lesson adds
 `dotnet-02-csharp-linq-async` | Mazes in files, and a table of scores
 `dotnet-03-platform`          | Parts connected by dependency injection, and settings in a file
 `dotnet-04-web-api`           | A web API that plays the rounds and keeps the scores
+`dotnet-05-ef-core`           | The scores in a database, with Entity Framework Core
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

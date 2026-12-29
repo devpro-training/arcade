@@ -1,5 +1,8 @@
+using Arcade.Data;
 using Arcade.Game;
 using Arcade.Terminal;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
@@ -13,17 +16,19 @@ builder.Services
 
 builder.Services.AddSingleton<IMazeSource>(services =>
     new MazeLibrary(services.GetRequiredService<IOptions<ArcadeOptions>>().Value.MazeFolder));
-builder.Services.AddSingleton<IStore<Score>>(services =>
-    new JsonStore<Score>(services.GetRequiredService<IOptions<ArcadeOptions>>().Value.ScoreFile));
-builder.Services.AddSingleton<Cabinet>();
-builder.Services.AddSingleton<TerminalScreen>();
+builder.Services.AddDbContext<ArcadeDb>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Arcade")));
+builder.Services.AddScoped<IScoreTable, ScoreTable>();
+builder.Services.AddScoped<Cabinet>();
+builder.Services.AddScoped<TerminalScreen>();
 
 using var host = builder.Build();
+await using var scope = host.Services.CreateAsyncScope();
 
 try
 {
     var words = args.Where(word => !word.StartsWith("--")).ToList();
-    return await host.Services.GetRequiredService<TerminalScreen>().ShowAsync(words);
+    return await scope.ServiceProvider.GetRequiredService<TerminalScreen>().ShowAsync(words);
 }
 catch (Exception problem) when (problem is MazeException or OptionsValidationException)
 {

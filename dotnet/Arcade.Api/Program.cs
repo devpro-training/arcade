@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
 using Arcade.Api;
+using Arcade.Data;
 using Arcade.Game;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,9 +10,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOptions<ArcadeOptions>().BindConfiguration("Arcade");
 builder.Services.AddSingleton<IMazeSource>(services =>
     new MazeLibrary(services.GetRequiredService<IOptions<ArcadeOptions>>().Value.MazeFolder));
-builder.Services.AddSingleton<IStore<Score>>(services =>
-    new JsonStore<Score>(services.GetRequiredService<IOptions<ArcadeOptions>>().Value.ScoreFile));
-builder.Services.AddSingleton<Cabinet>();
+builder.Services.AddDbContext<ArcadeDb>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Arcade")));
+builder.Services.AddScoped<IScoreTable, ScoreTable>();
+builder.Services.AddScoped<Cabinet>();
 
 builder.Services.AddValidation();
 builder.Services.AddProblemDetails();

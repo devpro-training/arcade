@@ -7,9 +7,10 @@ Several mazes, drawn in text files and played in the terminal or with a web API,
 - `Arcade.Game` holds the rules, the mazes and the scores:
   - `Maze.Parse` reads a maze from its lines, and throws a `MazeException` with the line of a mistake.
   - `MazeLibrary` loads all the files of a folder at the same time, behind the interface `IMazeSource`.
-  - `JsonStore<T>` reads and writes a list of any type in a JSON file, behind the interface `IStore<T>`.
-  - `ScoreBook` keeps the scores, and gives the best one of each player in each maze.
-  - `Cabinet` plays a round and saves its score, with any source of mazes and any store.
+  - `Cabinet` plays a round and saves its score, with any source of mazes and any `IScoreTable`.
+- `Arcade.Data` keeps the players and their rounds in a SQLite database, with Entity Framework Core:
+  - `ArcadeDb` describes the tables, and `Migrations` holds each change of them.
+  - `ScoreTable` saves a round, and gives the best one of each player in each maze.
 - `Arcade.Terminal` connects the parts and reads the settings, then plays a round and shows the table.
 - `Arcade.Api` offers the mazes and the scores over HTTP, with the same parts.
 - `Arcade.Game.Tests` checks the rules, the broken mazes and the scores.
@@ -21,6 +22,13 @@ The score comes from the moves, and never from the player, so a server can later
 The SDK of .NET 10, in any version that `global.json` accepts.
 
 ## Commands
+
+Create the database, or bring it to the last version:
+
+```bash
+dotnet tool restore
+dotnet ef database update --project Arcade.Data --startup-project Arcade.Api
+```
 
 Run the tests:
 
@@ -64,6 +72,19 @@ A round has a player, a maze and moves, and the server calculates the points:
 
 An error is a JSON object in the format of [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), with a `title`, a `status` and often a `detail` or `errors`.
 
+## Database
+
+The terminal and the API share the file `arcade.db`.
+After a change of `SavedPlayer` or `SavedRound`, add a migration with a name that says the change, format it, and update the database:
+
+```bash
+dotnet ef migrations add <name> --project Arcade.Data --startup-project Arcade.Api
+dotnet format
+dotnet ef database update --project Arcade.Data --startup-project Arcade.Api
+```
+
+A test fails when a migration is missing.
+
 ## Settings of the terminal
 
 The terminal reads `appsettings.json` in the current folder.
@@ -72,8 +93,9 @@ An environment variable replaces a value of the file, and an argument replaces b
 Setting      | Environment variable | Argument              | Meaning
 -------------|----------------------|-----------------------|------------------------------
 `MazeFolder` | `Arcade__MazeFolder` | `--Arcade:MazeFolder` | The folder of the mazes
-`ScoreFile`  | `Arcade__ScoreFile`  | `--Arcade:ScoreFile`  | The file of the scores
 `TableSize`  | `Arcade__TableSize`  | `--Arcade:TableSize`  | The number of lines of the table
+
+The database is in `ConnectionStrings:Arcade`, with the environment variable `ConnectionStrings__Arcade`.
 
 An argument comes after `--`:
 
