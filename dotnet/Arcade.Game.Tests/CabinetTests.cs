@@ -23,6 +23,15 @@ public class CabinetTests
         Assert.Empty(_scores.Items);
     }
 
+    [Fact]
+    public async Task Rounds_at_the_same_moment_are_all_saved()
+    {
+        await Task.WhenAll(Enumerable.Range(1, 30).Select(number =>
+            _cabinet.PlayAsync("tiny", new Player($"player {number}"), "R")));
+
+        Assert.Equal(30, _scores.Items.Count);
+    }
+
     private class OneMaze : IMazeSource
     {
         public Task<IReadOnlyList<Maze>> LoadAsync() =>
@@ -33,7 +42,11 @@ public class CabinetTests
     {
         public List<Score> Items { get; private set; } = [];
 
-        public Task<List<Score>> LoadAsync() => Task.FromResult(Items);
+        public async Task<List<Score>> LoadAsync()
+        {
+            await Task.Delay(1);
+            return Items;
+        }
 
         public Task SaveAsync(IEnumerable<Score> items)
         {

@@ -1,4 +1,4 @@
-namespace Arcade.Terminal;
+namespace Arcade.Game;
 
 public class ArcadeOptions
 {

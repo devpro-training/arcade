@@ -20,6 +20,8 @@ public class Maze
 
     public int DotsLeft { get; private set; }
 
+    public IReadOnlyList<string> Rows => [.. _tiles.Select(row => new string(row))];
+
     public static Maze Parse(string name, IReadOnlyList<string> lines)
     {
         Position? start = null;

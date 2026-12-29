@@ -11,7 +11,7 @@ The `main` branch has the current code of the arcade, with one folder for each p
 
 Folder           | Application
 -----------------|---------------------------------------------
-[dotnet](dotnet) | The game and its rules, played in a terminal
+[dotnet](dotnet) | The game and its rules, played in a terminal or with a web API
 
 The paths `angular`, `php` and `symfony` come with their first course.
 
@@ -21,10 +21,11 @@ Each lesson ends with a commit, and a tag marks it.
 The name of a tag has the path, the number and the subject of the lesson.
 
 Tag                           | What the lesson adds
-------------------------------|--------------------------------------
+------------------------------|----------------------------------------------------------------
 `dotnet-01-csharp-types`      | The rules of the maze, in a library
 `dotnet-02-csharp-linq-async` | Mazes in files, and a table of scores
 `dotnet-03-platform`          | Parts connected by dependency injection, and settings in a file
+`dotnet-04-web-api`           | A web API that plays the rounds and keeps the scores
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 
