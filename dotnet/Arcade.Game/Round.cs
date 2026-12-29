@@ -1,13 +1,11 @@
 namespace Arcade.Game;
 
-public class Round
+public class Round(Maze maze)
 {
-    private readonly Maze _maze = new();
-
     public Outcome Play(string moves)
     {
-        var position = _maze.Start;
-        var score = _maze.Eat(position);
+        var position = maze.Start;
+        var score = maze.Eat(position);
 
         foreach (var key in moves)
         {
@@ -18,7 +16,7 @@ public class Round
 
             var next = position.Next(direction);
 
-            switch (_maze.Look(next))
+            switch (maze.Look(next))
             {
                 case '#':
                     continue;
@@ -27,15 +25,15 @@ public class Round
             }
 
             position = next;
-            score += _maze.Eat(position);
+            score += maze.Eat(position);
 
-            if (_maze.DotsLeft == 0)
+            if (maze.DotsLeft == 0)
             {
                 return new Cleared(score);
             }
         }
 
-        return new Stopped(score, _maze.DotsLeft);
+        return new Stopped(score, maze.DotsLeft);
     }
 
     private static Direction? Read(char key) => char.ToUpperInvariant(key) switch

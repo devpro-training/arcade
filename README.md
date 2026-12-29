@@ -20,9 +20,10 @@ The paths `angular`, `php` and `symfony` come with their first course.
 Each lesson ends with a commit, and a tag marks it.
 The name of a tag has the path, the number and the subject of the lesson.
 
-Tag                      | What the lesson adds
--------------------------|------------------------------------
-`dotnet-01-csharp-types` | The rules of the maze, in a library
+Tag                           | What the lesson adds
+------------------------------|--------------------------------------
+`dotnet-01-csharp-types`      | The rules of the maze, in a library
+`dotnet-02-csharp-linq-async` | Mazes in files, and a table of scores
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

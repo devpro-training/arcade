@@ -2,32 +2,56 @@ namespace Arcade.Game;
 
 public class Maze
 {
-    private readonly char[][] _tiles =
-    [
-        "#########".ToCharArray(),
-        "#...#..c#".ToCharArray(),
-        "#.#.#.#.#".ToCharArray(),
-        "#.#...#G#".ToCharArray(),
-        "#########".ToCharArray()
-    ];
+    private const string KnownTiles = "#.cGS";
 
-    public Maze()
+    private readonly char[][] _tiles;
+
+    private Maze(string name, char[][] tiles, Position start)
     {
-        foreach (var row in _tiles)
+        Name = name;
+        Start = start;
+        _tiles = tiles;
+        DotsLeft = tiles.SelectMany(row => row).Count(tile => tile is '.' or 'c');
+    }
+
+    public string Name { get; }
+
+    public Position Start { get; }
+
+    public int DotsLeft { get; private set; }
+
+    public static Maze Parse(string name, IReadOnlyList<string> lines)
+    {
+        Position? start = null;
+
+        for (var row = 0; row < lines.Count; row++)
         {
-            foreach (var tile in row)
+            if (lines[row].Length != lines[0].Length)
             {
-                if (tile is '.' or 'c')
+                throw new MazeException(name, row + 1, "every line needs the same length");
+            }
+
+            for (var column = 0; column < lines[row].Length; column++)
+            {
+                var tile = lines[row][column];
+
+                if (!KnownTiles.Contains(tile))
                 {
-                    DotsLeft++;
+                    throw new MazeException(name, row + 1, $"unknown tile '{tile}'");
+                }
+
+                if (tile == 'S')
+                {
+                    start = new Position(row, column);
                 }
             }
         }
+
+        return new Maze(
+            name,
+            [.. lines.Select(line => line.Replace('S', '.').ToCharArray())],
+            start ?? throw new MazeException(name, lines.Count, "the maze has no start, S"));
     }
-
-    public Position Start { get; } = new(1, 1);
-
-    public int DotsLeft { get; private set; }
 
     public char Look(Position position) => _tiles[position.Row][position.Column];
 
