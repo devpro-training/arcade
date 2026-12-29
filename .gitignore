@@ -1,0 +1,30 @@
+# Editors
+.idea/
+.vs/
+*.user
+
+# Secrets and local settings
+.env.local
+.env.*.local
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# PHP and Symfony
+vendor/
+var/
+.phpunit.cache/
+
+# Databases and logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
