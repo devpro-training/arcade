@@ -1,8 +1,8 @@
-# C# types
+# Arcade in .NET
 
-The first game of the arcade: a small maze, played in the terminal.
+A small maze, played in the terminal.
 
-## What the lesson adds
+## Projects
 
 - `Arcade.Game` holds the rules: the maze, the positions, the directions, the player and the three ends of a round.
 - `Arcade.Terminal` plays a round from the moves given on the command line.

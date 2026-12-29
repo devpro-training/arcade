@@ -1,24 +1,34 @@
 # Contributing
 
-## Changing a checkpoint
+## Adding a lesson
 
-A checkpoint is the result of a course, so its code and the text of the course say the same thing.
+A lesson is the result of a course, so its code and the text of the course say the same thing.
 
-1. Change the checkpoint of the first lesson that has the problem.
-2. Make the same change in each later checkpoint of the same path, because each folder is a full copy.
-3. Run the tests of each folder that changed.
-4. Say in the pull request which lesson the change comes from.
+1. Create a feature branch from `main`.
+2. Change the application in the folder of its path, and keep its `README.md` up to date.
+3. Pin each new tool and package to an exact version.
+4. Run the tests.
+5. Add the tag and the subject of the lesson to the [README](README.md).
+6. Create the pull request.
 
-## Adding a checkpoint
+After the merge, the owner puts the tag on `main`:
 
-- The folder is `<path>/<number>-<lesson>`, with two digits for the number, such as `dotnet/01-csharp-types`.
-- It has a `README.md` that says what the lesson adds, and how to build, test and run the code.
-- It builds and passes its tests alone, with no file from another folder.
-- It pins its tools and its packages to exact versions.
-- The pipeline builds and tests it.
-- The [README](README.md) lists it.
+```bash
+git switch main
+git pull
+git tag <path>-<number>-<subject>
+git push origin <path>-<number>-<subject>
+```
+
+## Fixing a lesson
+
+A published tag never moves, because a course was tested with its code.
+
+1. Fix the code on `main`, with a pull request.
+2. When the course needs the fix too, make the same fix on a branch that starts from the tag of the lesson.
+3. Put a new tag on that branch, with a revision at its end, such as `dotnet-01-csharp-types-r2`.
+4. Change the address in the course that starts from this tag.
 
 ## Pipeline
 
-The pipeline checks the Markdown and YAML files on each pull request, then the format, the build and the tests of each checkpoint.
-A new checkpoint has its own job in `.github/workflows/ci.yml`, so a failure names its lesson.
+The pipeline checks the Markdown and YAML files on each pull request, then the format, the build and the tests of each path.

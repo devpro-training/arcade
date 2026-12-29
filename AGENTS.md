@@ -1,6 +1,6 @@
 # arcade: agent context
 
-The code of the arcade that the courses build, with one folder per finished lesson.
+The code of the arcade that the courses build, with one folder per path and one tag per finished lesson.
 
 Linux or WSL2 and `bash`, then the SDK of the path that changes: .NET, Node.js or PHP.
 
@@ -28,14 +28,18 @@ Linux or WSL2 and `bash`, then the SDK of the path that changes: .NET, Node.js o
 - Headers stay: short documentation still has sections.
 - Documentation is simple, exhaustive and precise, with only the essential information presented in an obvious way, in a normal human flow.
 
-## Checkpoints
+## Lessons and tags
 
-- **A checkpoint stands alone.**
-  It has no link, no shared file and no build step outside its folder, because a learner copies one folder only.
-- **A fix goes to every later checkpoint of the path.**
-  A folder is a full copy, so a fix in one lesson leaves the next ones wrong.
-- **The history is never rewritten, and no tag marks a lesson.**
-  A course and the copy of a learner point to folders, which a fix can change without moving anything.
+- **The `main` branch is a normal codebase.**
+  It has the current code of each path, in `dotnet`, `angular`, `php` and `symfony`, with no copy of an older lesson.
+- **A lesson is one feature branch and one pull request.**
+  The owner merges it, then puts the tag `<path>-<number>-<subject>` on `main`, such as `dotnet-01-csharp-types`.
+- **A published tag never moves, and the history is never rewritten.**
+  A course downloads the code of a tag, so a tag that moves changes a course that nobody tested again.
+- **A fix goes to `main`, and an old lesson that needs it gets a new tag.**
+  The new tag ends with a revision, such as `dotnet-01-csharp-types-r2`, and the course then points to it.
+- **A path stands alone.**
+  It has no shared file and no build step outside its folder, because a course downloads one folder only.
 - **The code is written to be read by a learner.**
   It uses what the lesson and the ones before it teach, and nothing that a later lesson explains.
 - **The .NET and the Symfony score APIs follow the same contract.**

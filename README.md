@@ -3,30 +3,41 @@
 A small retro arcade, built lesson after lesson with .NET, Angular, PHP and Symfony.
 
 The arcade has a game, players and a board of high scores.
-Each course adds one part to it, and this repository keeps the finished code of each lesson, so that a learner can start any course without the one before.
+Each course adds one part to it.
 
-## Checkpoints
+## Applications
 
-A checkpoint is the finished code of one lesson.
-Each one has its own folder, named after its path, its number and its lesson:
+The `main` branch has the current code of the arcade, with one folder for each path.
 
-```txt
-<path>/<number>-<lesson>/
-```
+Folder           | Application
+-----------------|---------------------------------------------
+[dotnet](dotnet) | The game and its rules, played in a terminal
 
-The paths are `dotnet`, `angular`, `php` and `symfony`.
-A checkpoint is complete: it builds and passes its tests without any other folder.
+The paths `angular`, `php` and `symfony` come with their first course.
 
-Path | Lesson                             | What it adds
------|------------------------------------|------------------------------------
-.NET | [C# types](dotnet/01-csharp-types) | The rules of the maze, in a library
+## Lessons
+
+Each lesson is one pull request, and a tag marks the code at its end.
+The name of a tag has the path, the number and the subject of the lesson.
+
+Tag                      | What the lesson adds
+-------------------------|------------------------------------
+`dotnet-01-csharp-types` | The rules of the maze, in a library
+
+The code of a tag never changes, so a course always starts from the code that it was tested with.
 
 ## Starting a lesson
 
 A lesson starts from one of these two sources:
 
-- **The checkpoint of the lesson before**, copied from this repository.
-- **The repository of the learner**, when its code passes the tests of that same checkpoint.
+- **The tag of the lesson before**, downloaded from this repository.
+- **The repository of the learner**, when its code passes the tests of that same tag.
+
+The difference between two tags shows what a lesson changed:
+
+```bash
+git diff <tag-before> <tag> -- <path>
+```
 
 ## Contributing
 

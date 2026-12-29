@@ -19,9 +19,9 @@ jobs:
     name: Markup
     uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
 
-  dotnet-csharp-types:
-    name: .NET - C# types
+  dotnet-arcade:
+    name: .NET
     uses: devpro/github-workflow-parts/.github/workflows/reusable-dotnet-quality.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
     with:
       dotnet-version: "10.0"
-      working-directory: dotnet/01-csharp-types
+      working-directory: dotnet
