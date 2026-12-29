@@ -9,7 +9,7 @@ public static class MazeEndpoints
 {
     public static void MapMazes(this IEndpointRouteBuilder app)
     {
-        var mazes = app.MapGroup("/mazes").WithTags("Mazes");
+        var mazes = app.MapGroup("/mazes").WithTags("Mazes").AllowAnonymous();
 
         mazes.MapGet("/", ListAsync);
         mazes.MapGet("/today", TodayAsync).ProducesProblem(StatusCodes.Status404NotFound);

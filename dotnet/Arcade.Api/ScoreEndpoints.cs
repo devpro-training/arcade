@@ -1,11 +1,13 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using Arcade.Data;
 using Arcade.Game;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
 
 namespace Arcade.Api;
 
 public record RoundRequest(
-    [Required, StringLength(20)] string Player,
     [Required] string Maze,
     [Required, StringLength(1000), RegularExpression("^[UDLR]*$", ErrorMessage = "The moves are the letters U, D, L and R.")]
     string Moves);
@@ -18,9 +20,12 @@ public static class ScoreEndpoints
     {
         var scores = app.MapGroup("/scores").WithTags("Scores");
 
-        scores.MapGet("/", TopAsync).ProducesValidationProblem();
+        scores.MapGet("/", TopAsync).AllowAnonymous().ProducesValidationProblem();
         scores.MapPost("/", PlayAsync)
             .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+        scores.MapDelete("/{player}", DeleteAsync)
+            .RequireAuthorization(Security.Referee)
             .ProducesProblem(StatusCodes.Status404NotFound);
     }
 
@@ -28,9 +33,10 @@ public static class ScoreEndpoints
         TypedResults.Ok(await cabinet.TopAsync(top));
 
     private static async Task<Results<Created<RoundAnswer>, ProblemHttpResult>> PlayAsync(
-        RoundRequest round, Cabinet cabinet)
+        RoundRequest round, ClaimsPrincipal user, Cabinet cabinet)
     {
-        var outcome = await cabinet.PlayAsync(round.Maze, new Player(round.Player), round.Moves);
+        var player = new Player(user.Identity!.Name!);
+        var outcome = await cabinet.PlayAsync(round.Maze, player, round.Moves);
 
         if (outcome is null)
         {
@@ -44,6 +50,15 @@ public static class ScoreEndpoints
             _ => "stopped"
         };
 
-        return TypedResults.Created((string?)null, new RoundAnswer(round.Player, round.Maze, outcome.Score, ending));
+        return TypedResults.Created((string?)null, new RoundAnswer(player.Name, round.Maze, outcome.Score, ending));
+    }
+
+    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(string player, ArcadeDb db)
+    {
+        var deleted = await db.Players.Where(saved => saved.Name == player).ExecuteDeleteAsync();
+
+        return deleted == 0
+            ? TypedResults.Problem($"No player {player}", statusCode: StatusCodes.Status404NotFound)
+            : TypedResults.NoContent();
     }
 }

@@ -17,6 +17,7 @@ builder.Services.AddScoped<IScoreTable, ScoreTable>();
 builder.Services.AddScoped<Cabinet>();
 builder.Services.AddScoped<DailyMaze>();
 
+builder.Services.AddSecurity();
 builder.Services.AddValidation();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
@@ -27,9 +28,13 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseAuthentication();
+app.UseAuthorization();
 
-app.MapOpenApi();
+app.MapOpenApi().AllowAnonymous();
+app.MapAccount();
 app.MapMazes();
 app.MapScores();
+app.MapRounds();
 
 app.Run();
