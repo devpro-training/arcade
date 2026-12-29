@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Arcade.Data;
 
-public class ScoreTable(ArcadeDb db) : IScoreTable
+public class ScoreTable(ArcadeDb db, TimeProvider clock) : IScoreTable
 {
     private const int UniqueConstraint = 2067;
 
@@ -45,7 +45,7 @@ public class ScoreTable(ArcadeDb db) : IScoreTable
             Maze = score.Maze,
             Points = score.Points,
             Moves = score.Moves,
-            PlayedAt = DateTimeOffset.UtcNow
+            PlayedAt = clock.GetUtcNow()
         });
 
         await db.SaveChangesAsync();

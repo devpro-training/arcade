@@ -1,0 +1,7 @@
+{
+  "stryker-config": {
+    "project": "Arcade.Game.csproj",
+    "test-runner": "mtp",
+    "reporters": ["progress", "json", "html"]
+  }
+}

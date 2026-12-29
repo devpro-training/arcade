@@ -24,6 +24,12 @@ public class RoundTests
     }
 
     [Fact]
+    public void Small_letters_move_the_player()
+    {
+        Assert.Equal(new Cleared(180), _round.Play("dduurrddrruurrd"));
+    }
+
+    [Fact]
     public void The_ghost_ends_the_round()
     {
         Assert.Equal(new Caught(160, new Position(3, 7)), _round.Play("RRDDRRUURRDD"));

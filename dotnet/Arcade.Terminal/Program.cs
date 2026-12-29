@@ -18,6 +18,7 @@ builder.Services.AddSingleton<IMazeSource>(services =>
     new MazeLibrary(services.GetRequiredService<IOptions<ArcadeOptions>>().Value.MazeFolder));
 builder.Services.AddDbContext<ArcadeDb>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Arcade")));
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IScoreTable, ScoreTable>();
 builder.Services.AddScoped<Cabinet>();
 builder.Services.AddScoped<TerminalScreen>();

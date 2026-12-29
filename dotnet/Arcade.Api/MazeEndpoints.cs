@@ -12,6 +12,7 @@ public static class MazeEndpoints
         var mazes = app.MapGroup("/mazes").WithTags("Mazes");
 
         mazes.MapGet("/", ListAsync);
+        mazes.MapGet("/today", TodayAsync).ProducesProblem(StatusCodes.Status404NotFound);
         mazes.MapGet("/{name}", FindAsync).ProducesProblem(StatusCodes.Status404NotFound);
     }
 
@@ -26,6 +27,11 @@ public static class MazeEndpoints
             ? TypedResults.Problem($"No maze {name}", statusCode: StatusCodes.Status404NotFound)
             : TypedResults.Ok(ToAnswer(maze));
     }
+
+    private static async Task<Results<Ok<MazeAnswer>, ProblemHttpResult>> TodayAsync(DailyMaze daily) =>
+        await daily.PickAsync() is { } maze
+            ? TypedResults.Ok(ToAnswer(maze))
+            : TypedResults.Problem("No maze today", statusCode: StatusCodes.Status404NotFound);
 
     private static MazeAnswer ToAnswer(Maze maze) => new(maze.Name, maze.DotsLeft, maze.Start, maze.Rows);
 }

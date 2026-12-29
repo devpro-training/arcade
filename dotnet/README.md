@@ -8,12 +8,14 @@ Several mazes, drawn in text files and played in the terminal or with a web API,
   - `Maze.Parse` reads a maze from its lines, and throws a `MazeException` with the line of a mistake.
   - `MazeLibrary` loads all the files of a folder at the same time, behind the interface `IMazeSource`.
   - `Cabinet` plays a round and saves its score, with any source of mazes and any `IScoreTable`.
+  - `DailyMaze` gives one maze to each day, in UTC, and all the mazes have their turn.
 - `Arcade.Data` keeps the players and their rounds in a SQLite database, with Entity Framework Core:
   - `ArcadeDb` describes the tables, and `Migrations` holds each change of them.
   - `ScoreTable` saves a round, and gives the best one of each player in each maze.
 - `Arcade.Terminal` connects the parts and reads the settings, then plays a round and shows the table.
 - `Arcade.Api` offers the mazes and the scores over HTTP, with the same parts.
-- `Arcade.Game.Tests` checks the rules, the broken mazes and the scores.
+- `Arcade.Game.Tests` checks the rules, the mazes and the table of scores.
+- `Arcade.Api.Tests` checks the API with a database and mazes of its own.
 
 The score comes from the moves, and never from the player, so a server can later play a round again and check it.
 
@@ -30,10 +32,11 @@ dotnet tool restore
 dotnet ef database update --project Arcade.Data --startup-project Arcade.Api
 ```
 
-Run the tests:
+Run the tests, all of them or one project:
 
 ```bash
 dotnet test
+dotnet test --project Arcade.Api.Tests
 ```
 
 Play a round in the maze `first`, where `U` goes up, `D` down, `L` left and `R` right:
@@ -59,6 +62,7 @@ dotnet run --project Arcade.Api
 Request                | Answer
 -----------------------|---------------------------------------------------
 `GET /mazes`           | All the mazes
+`GET /mazes/today`     | The maze of the day
 `GET /mazes/{name}`    | One maze, or 404
 `GET /scores?top=5`    | The best scores, from 1 to 100 lines
 `POST /scores`         | Plays a round and saves its score, 201, 400 or 404
@@ -84,6 +88,30 @@ dotnet ef database update --project Arcade.Data --startup-project Arcade.Api
 ```
 
 A test fails when a migration is missing.
+
+## Quality of the tests
+
+See which lines the tests run:
+
+```bash
+dotnet tool restore
+dotnet test --coverage --coverage-output-format cobertura --results-directory TestResults
+dotnet reportgenerator "-reports:TestResults/*.xml" -targetdir:TestResults -reporttypes:TextSummary "-assemblyfilters:+Arcade.*;-*.Tests"
+```
+
+The summary is in `TestResults/Summary.txt`.
+
+Change the code of the game a little, many times, and see which changes no test notices:
+
+```bash
+cd Arcade.Game.Tests
+dotnet stryker
+```
+
+The report is a web page in `StrykerOutput`.
+The changes that remain are in the texts of the errors and in the default name of the folder.
+
+A class that needs the time receives a `TimeProvider`, so a test can move the clock.
 
 ## Settings of the terminal
 
