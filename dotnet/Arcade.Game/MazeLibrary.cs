@@ -1,8 +1,8 @@
 namespace Arcade.Game;
 
-public static class MazeLibrary
+public class MazeLibrary(string folder) : IMazeSource
 {
-    public static async Task<IReadOnlyList<Maze>> LoadAsync(string folder)
+    public async Task<IReadOnlyList<Maze>> LoadAsync()
     {
         var files = Directory.EnumerateFiles(folder, "*.txt").Order();
         return await Task.WhenAll(files.Select(LoadOneAsync));

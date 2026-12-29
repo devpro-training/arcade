@@ -24,6 +24,7 @@ Tag                           | What the lesson adds
 ------------------------------|--------------------------------------
 `dotnet-01-csharp-types`      | The rules of the maze, in a library
 `dotnet-02-csharp-linq-async` | Mazes in files, and a table of scores
+`dotnet-03-platform`          | Parts connected by dependency injection, and settings in a file
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

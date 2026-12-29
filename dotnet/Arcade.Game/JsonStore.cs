@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Arcade.Game;
 
-public class JsonStore<T>(string path)
+public class JsonStore<T>(string path) : IStore<T>
 {
     public async Task<List<T>> LoadAsync()
     {
