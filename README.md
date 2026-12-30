@@ -32,6 +32,7 @@ Tag                           | What the lesson adds
 `dotnet-07-security`          | Accounts, sessions, and what each player can do
 `dotnet-08-realtime`          | A screen that moves by itself, and work in the back
 `angular-01-components`       | The maze in the browser, with components and signals
+`angular-02-services`         | The mazes and the scores of the API, with services and HTTP
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

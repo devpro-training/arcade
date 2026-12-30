@@ -6,6 +6,13 @@ export interface Position {
   readonly column: number;
 }
 
+export interface Maze {
+  readonly name: string;
+  readonly dots: number;
+  readonly start: Position;
+  readonly rows: readonly string[];
+}
+
 export interface Round {
   readonly tiles: readonly string[];
   readonly player: Position;
@@ -14,19 +21,11 @@ export interface Round {
   readonly outcome: Outcome;
 }
 
-export const firstMaze: readonly string[] = [
-  '#########',
-  '#...#..c#',
-  '#.#.#.#.#',
-  '#.#...#G#',
-  '#########',
-];
-
 const points: Record<string, number> = { '.': 10, c: 50 };
 
-export function play(maze: readonly string[], moves: readonly Direction[]): Round {
-  const tiles = maze.map((line) => [...line]);
-  let player: Position = { row: 1, column: 1 };
+export function play(maze: Maze, moves: readonly Direction[]): Round {
+  const tiles = maze.rows.map((line) => [...line]);
+  let player = maze.start;
   let score = 0;
   let outcome: Outcome = 'playing';
 

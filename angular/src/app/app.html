@@ -1,22 +1,31 @@
 <h1>Arcade</h1>
-<p>Score: {{ round().score }}. Dots left: {{ round().dotsLeft }}.</p>
+<app-maze-list />
 
-<app-board [round]="round()" />
+@if (game.round(); as round) {
+  <app-score-line />
+  <app-board [round]="round" />
 
-@let outcome = round().outcome;
+  @let outcome = round.outcome;
 
-@switch (outcome) {
-  @case ('playing') {
-    <app-gamepad (move)="move($event)" />
+  @switch (outcome) {
+    @case ('playing') {
+      <app-gamepad (move)="game.move($event)" />
+    }
+    @case ('cleared') {
+      <p>The maze is clear!</p>
+      <app-save-round />
+      <button type="button" (click)="game.start()">Play again</button>
+    }
+    @case ('caught') {
+      <app-save-round />
+      <app-continue (coin)="game.start()" />
+    }
+    @default never;
   }
-  @case ('cleared') {
-    <p>The maze is clear!</p>
-    <button type="button" (click)="start()">Play again</button>
-  }
-  @case ('caught') {
-    <app-continue (coin)="start()" />
-  }
-  @default never;
+
+  <button type="button" [disabled]="!game.moves().length" (click)="game.rewind()">Rewind</button>
+} @else {
+  <p>Choose a maze.</p>
 }
 
-<button type="button" [disabled]="moves().length === 0" (click)="rewind()">Rewind</button>
+<app-score-table />

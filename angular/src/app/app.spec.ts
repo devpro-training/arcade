@@ -1,15 +1,29 @@
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { firstMaze } from './first-maze';
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
   let page: HTMLElement;
+  let arcade: HttpTestingController;
 
-  beforeEach(async () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
+    arcade = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(App);
     page = fixture.nativeElement;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
+
+  afterEach(() => arcade.verify());
+
+  async function open() {
+    arcade.expectOne('/api/mazes').flush([firstMaze]);
+    arcade.expectOne('/api/scores?top=5').flush([]);
+    await fixture.whenStable();
+    await click('first');
+  }
 
   async function press(arrows: string) {
     for (const arrow of arrows.split(' ')) {
@@ -24,25 +38,55 @@ describe('App', () => {
     await fixture.whenStable();
   }
 
-  it('moves with the keyboard and with the buttons', async () => {
-    await press('Right');
-    expect(page.textContent).toContain('Score: 20');
+  const toTheGhost = 'Right Right Down Down Right Right Up Up Right Right Down Down';
 
+  it('waits for the mazes', async () => {
+    expect(page.textContent).toContain('The mazes are on their way.');
+    await open();
+    expect(page.textContent).toContain('Score: 10');
+  });
+
+  it('asks again when the arcade does not answer', async () => {
+    arcade.expectOne('/api/mazes').error(new ProgressEvent('error'));
+    arcade.expectOne('/api/scores?top=5').error(new ProgressEvent('error'));
+    await fixture.whenStable();
+    expect(page.textContent).toContain('The arcade does not answer.');
+
+    page.querySelector('button')!.click();
+    fixture.detectChanges();
+    await open();
+    expect(page.textContent).toContain('Score: 10');
+  });
+
+  it('moves with the keyboard and with the buttons', async () => {
+    await open();
+    await press('Right');
     await click('Right');
     expect(page.textContent).toContain('Score: 30');
   });
 
   it('goes back in time', async () => {
+    await open();
     await press('Right Right');
     await click('Rewind');
     expect(page.textContent).toContain('Score: 20');
   });
 
-  it('asks for a coin when the ghost catches the player', async () => {
-    await press('Right Right Down Down Right Right Up Up Right Right Down Down');
+  it('starts again with a coin', async () => {
+    await open();
+    await press(toTheGhost);
     expect(page.textContent).toContain('Continue? 9');
 
     await click('Insert coin');
     expect(page.textContent).toContain('Score: 10');
+  });
+
+  it('sends the moves, and shows the points of the arcade', async () => {
+    await open();
+    await press(toTheGhost);
+    page.querySelector<HTMLButtonElement>('app-save-round button')!.click();
+
+    const { request } = arcade.expectOne({ method: 'POST', url: '/api/scores' });
+    expect(request.body).toEqual({ maze: 'first', moves: 'RRDDRRUURRDD' });
   });
 });

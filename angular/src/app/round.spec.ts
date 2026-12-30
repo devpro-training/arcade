@@ -1,4 +1,5 @@
-import { Direction, firstMaze, play } from './round';
+import { firstMaze } from './first-maze';
+import { Direction, play } from './round';
 
 const round = (moves: string) => play(firstMaze, [...moves] as Direction[]);
 

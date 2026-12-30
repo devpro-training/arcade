@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "format:check": "prettier --check src"
+    "format:check": "prettier --check src stand-in"
   },
   "private": true,
   "packageManager": "npm@12.2.3",
@@ -29,5 +29,6 @@
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
-  }
+  },
+  "type": "module"
 }

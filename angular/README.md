@@ -1,23 +1,42 @@
 # Arcade in Angular
 
 The maze of the arcade in the browser, played with the keyboard or with four buttons.
+The mazes and the scores come from the API of the arcade.
 
 ## Files
 
 The components are in `src/app`, and the rules know nothing about Angular:
 
 - `round.ts` holds the rules: `play` takes a maze and all the moves, and gives the state of the round.
-- `App` keeps the moves in a signal, reads the keyboard, and shows what each moment of the game needs.
+- `Game` is the service that keeps the maze and the moves, for all the components.
+- `ArcadeApi` is the service that asks the API for the mazes and the scores, and sends a round.
+- `patience` is the interceptor that tries a `GET` again when the API does not answer.
+- `App` reads the keyboard, and shows what each moment of the game needs.
+- `MazeList`, `ScoreLine`, `ScoreTable` and `SaveRound` show the mazes, the score, the best scores and the button that saves.
 - `Board` draws a round.
 - `Gamepad` sends a direction to its parent.
 - `Continue` counts down after the ghost, and sends a coin to its parent.
 
-The only state is the list of moves.
+The only state of a round is its maze and the list of moves.
 The score, the board and the end of the game are computed from it, with the same results as the rules in [dotnet](../dotnet).
 
 ## Requirements
 
 Node.js 24.15 or a later version of 24, or Node.js 26.
+
+## The API
+
+The development server sends the requests that start with `/api` to `http://127.0.0.1:5080`, as `proxy.conf.json` says.
+Two servers can answer there:
+
+- The API in [dotnet](../dotnet).
+- The stand-in server, which needs only Node.js, and has one player who is always signed in:
+
+```bash
+node stand-in/server.mts
+```
+
+`DELAY=2000` makes it slow, and an empty `PLAYER` signs the player out.
 
 ## Commands
 
