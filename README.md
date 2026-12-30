@@ -36,6 +36,7 @@ Tag                           | What the lesson adds
 `angular-03-router`           | An address for each maze and each round, with pages that load on demand
 `angular-04-forms`            | The sign-in and the new accounts, with a page that is closed to strangers
 `angular-05-realtime`         | The table of the scores in real time, with SignalR and RxJS
+`angular-06-production`       | The build behind a web server, and tests in a real browser
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

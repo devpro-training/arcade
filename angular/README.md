@@ -13,6 +13,7 @@ The components are in `src/app`, and the rules know nothing about Angular:
 - `Account` is the service that knows who plays, and it opens and closes the session.
 - `Live` is the service that listens to the messages of the API, and connects again after a failure.
 - `headlines` makes a text of three seconds from each new score.
+- `openAgain` loads an address from the server when a new release removed the file of its page.
 - `patience` is the interceptor that tries a `GET` again when the API does not answer.
 - `routes.ts` joins each address to a page, and loads the scores and the replay only when somebody opens them.
 - `App` has the menu, and the place where the router puts the page.
@@ -81,3 +82,25 @@ Check the layout of the code, then build the files for a web server in `dist/arc
 npm run format:check
 npm run build
 ```
+
+## The web server
+
+[Caddy](https://caddyserver.com/docs/install) serves the build on `http://localhost:8080`, and sends `/api` to the API:
+
+```bash
+caddy run
+```
+
+`Caddyfile` holds the rules for the addresses, the caches and the security policy.
+
+## The tests in a browser
+
+The tests in `e2e` start Caddy and the stand-in server by themselves, on the ports 8081 and 5081.
+Download the browser once, then build and test:
+
+```bash
+npx playwright install --only-shell chromium
+npm run e2e
+```
+
+The pipeline does not run them, because they need a browser and Caddy.

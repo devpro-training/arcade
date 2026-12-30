@@ -1,12 +1,16 @@
-<h1>Arcade</h1>
-<nav>
-  <a routerLink="/">Mazes</a>
-  <a routerLink="/scores" ariaCurrentWhenActive="page" routerLinkActive>Scores</a>
-  @if (account.player(); as player) {
-    <a routerLink="/account" ariaCurrentWhenActive="page" routerLinkActive>{{ player.name }}</a>
-  } @else {
-    <a routerLink="/sign-in" ariaCurrentWhenActive="page" routerLinkActive>Sign in</a>
-  }
-</nav>
+<header>
+  <h1>Arcade</h1>
+  <nav>
+    <a routerLink="/">Mazes</a>
+    <a routerLink="/scores" ariaCurrentWhenActive="page" routerLinkActive>Scores</a>
+    @if (account.player(); as player) {
+      <a routerLink="/account" ariaCurrentWhenActive="page" routerLinkActive>{{ player.name }}</a>
+    } @else {
+      <a routerLink="/sign-in" ariaCurrentWhenActive="page" routerLinkActive>Sign in</a>
+    }
+  </nav>
+</header>
 
-<router-outlet />
+<main>
+  <router-outlet />
+</main>

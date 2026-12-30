@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { type Duplex } from 'node:stream';
 import { type Direction, type Maze, play } from '../src/app/round.ts';
 
-const port = 5080;
+const port = Number(process.env['PORT'] ?? 5080);
 const delay = Number(process.env['DELAY'] ?? 0);
 
 const mazes: Maze[] = [
