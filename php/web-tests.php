@@ -48,11 +48,12 @@ final class Visitor
 
 $address = '127.0.0.1:8090';
 $file = tempnam(sys_get_temp_dir(), 'scores');
+$log = tempnam(sys_get_temp_dir(), 'log');
 $server = proc_open(
     [PHP_BINARY, '-S', $address, '-t', __DIR__ . '/public'],
     [2 => ['file', '/dev/null', 'w']],
     $pipes,
-    env_vars: [...getenv(), 'ARCADE_SCORES' => $file],
+    env_vars: [...getenv(), 'ARCADE_SCORES' => $file, 'ARCADE_LOG' => $log],
 );
 
 // waits for the server, which needs some milliseconds to listen
@@ -100,6 +101,13 @@ $tests = [
 
         return $ada->status === 404 && str_contains($page, 'There is no maze nothing') && !str_contains($page, '.php');
     },
+    'a problem of ours is in the log, and not in the page' => function (Visitor $ada) use ($file, $log): bool {
+        file_put_contents($file, 'oops');
+        $page = $ada->open('/');
+
+        return $ada->status === 500 && !str_contains($page, '.php')
+            && str_contains(file_get_contents($log), 'FileScores.php');
+    },
 ];
 
 $failures = 0;
@@ -113,6 +121,7 @@ foreach ($tests as $name => $test) {
 
 proc_terminate($server);
 unlink($file);
+unlink($log);
 
 echo count($tests) - $failures, " passed, {$failures} failed\n";
 exit($failures === 0 ? 0 : 1);

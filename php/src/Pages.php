@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Arcade;
 
+use Psr\Log\LoggerInterface;
+
 final class Pages
 {
     public function __construct(
         private readonly MazeLibrary $mazes,
         private readonly ScoreTable $scores,
+        private readonly LoggerInterface $log,
     ) {
     }
 
@@ -58,6 +61,8 @@ final class Pages
     {
         if ($round->outcome !== Outcome::Playing) {
             $this->scores->add(new Score($_SESSION['player'], $_SESSION['maze'], $round->score, $_SESSION['moves']));
+            // leaves the name out, because a log lives long and many people read it
+            $this->log->info('A round is over', ['maze' => $_SESSION['maze'], 'points' => $round->score]);
         }
     }
 

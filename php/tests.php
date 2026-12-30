@@ -17,7 +17,7 @@ use Arcade\UnknownMaze;
 
 use function Arcade\play;
 
-require __DIR__ . '/src/arcade.php';
+require __DIR__ . '/vendor/autoload.php';
 
 $mazes = new MazeLibrary(require __DIR__ . '/mazes.php');
 $tests = [];

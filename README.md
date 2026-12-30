@@ -41,6 +41,7 @@ Tag                           | What the lesson adds
 `php-01-language`             | The rules of the maze in PHP, played in a terminal
 `php-02-request`              | The maze in a web page, with a session and forms that another site cannot send
 `php-03-objects`              | Three mazes and a table of scores, with objects, an interface and one place for the errors
+`php-04-composer`             | Composer loads the classes, and Monolog writes the log behind the interface of PSR-3
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

@@ -8,16 +8,21 @@ use Arcade\MazeLibrary;
 use Arcade\OnePerPlayer;
 use Arcade\Pages;
 use Arcade\VisitorMistake;
+use Monolog\Formatter\JsonFormatter;
+use Monolog\Handler\StreamHandler;
+use Monolog\Logger;
 
 use function Arcade\isOurForm;
 use function Arcade\openSession;
 use function Arcade\show;
 
-require __DIR__ . '/../src/arcade.php';
+require __DIR__ . '/../vendor/autoload.php';
 
 $mazes = new MazeLibrary(require __DIR__ . '/../mazes.php');
 $scores = new FileScores(getenv('ARCADE_SCORES') ?: __DIR__ . '/../data/scores.jsonl');
-$pages = new Pages($mazes, new OnePerPlayer($scores));
+$output = new StreamHandler(getenv('ARCADE_LOG') ?: 'php://stderr')->setFormatter(new JsonFormatter());
+$log = new Logger('arcade', [$output]);
+$pages = new Pages($mazes, new OnePerPlayer($scores), $log);
 
 openSession();
 
@@ -35,7 +40,7 @@ try {
     show('mistake', ['message' => $mistake->getMessage()]);
 } catch (Throwable $error) {
     // keeps the details for the team, because they show a stranger how the arcade is made
-    error_log((string) $error);
+    $log->error('The arcade has a problem', ['exception' => $error]);
     http_response_code(500);
     show('mistake', ['message' => 'The arcade has a problem']);
 }

@@ -13,10 +13,11 @@ The maze in a web page with no JavaScript, or in a terminal.
 - `Pages` answers the requests, with the library and the table that it receives.
 - `VisitorMistake` marks the errors whose message is for the visitor.
 - `src/web.php` holds the tools of a page: the session, the token of the forms, and the protection of a text.
-- `src/arcade.php` loads these files.
+- `composer.json` says how to load these files and which libraries the arcade needs, and `composer.lock` holds their exact versions.
 - `public/index.php` receives every request, creates the objects, and catches the errors.
   Only the folder `public` is open to the visitors.
 - `data` holds the scores, in the file `scores.jsonl`, or in the one of the variable `ARCADE_SCORES`.
+- The log goes to the console, or to the file of the variable `ARCADE_LOG`.
 - `templates` holds the pages.
 - `mazes.php` returns the mazes, with their names.
 - `play.php` is the game of the terminal.
@@ -26,8 +27,15 @@ The maze in a web page with no JavaScript, or in a terminal.
 ## Requirements
 
 PHP 8.5 or a later version, with the extensions `curl` and `mbstring`, which the official image has.
+[Composer](https://getcomposer.org) 2 installs the libraries.
 
 ## Commands
+
+Install the libraries:
+
+```bash
+composer install
+```
 
 Start the web server of PHP on `http://localhost:8080`, for a workstation only:
 

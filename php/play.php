@@ -6,7 +6,7 @@ use Arcade\MazeLibrary;
 
 use function Arcade\play;
 
-require __DIR__ . '/src/arcade.php';
+require __DIR__ . '/vendor/autoload.php';
 
 $mazes = new MazeLibrary(require __DIR__ . '/mazes.php');
 $round = play($mazes->find($argv[2] ?? 'first'), $argv[1] ?? '');
