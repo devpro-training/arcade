@@ -40,6 +40,7 @@ Tag                           | What the lesson adds
 `angular-06-production`       | The build behind a web server, and tests in a real browser
 `php-01-language`             | The rules of the maze in PHP, played in a terminal
 `php-02-request`              | The maze in a web page, with a session and forms that another site cannot send
+`php-03-objects`              | Three mazes and a table of scores, with objects, an interface and one place for the errors
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

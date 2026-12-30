@@ -7,13 +7,20 @@ The maze in a web page with no JavaScript, or in a terminal.
 - `src/rules.php` holds the rules: `play` takes a maze and all the moves, and gives the state of the round.
 - `Direction` and `Outcome` are the enums of the moves and of the ends of a round.
 - `Position` is a square of the maze, and `Round` is the state of a round.
+- `Maze` and `Player` refuse a wrong content, and `MazeLibrary` finds a maze by its name.
+- `ScoreTable` is the interface of the scores.
+  `MemoryScores` and `FileScores` keep them, and `OnePerPlayer` shows the best one of each player.
+- `Pages` answers the requests, with the library and the table that it receives.
+- `VisitorMistake` marks the errors whose message is for the visitor.
 - `src/web.php` holds the tools of a page: the session, the token of the forms, and the protection of a text.
 - `src/arcade.php` loads these files.
-- `public/index.php` receives every request, and only the folder `public` is open to the visitors.
+- `public/index.php` receives every request, creates the objects, and catches the errors.
+  Only the folder `public` is open to the visitors.
+- `data` holds the scores, in the file `scores.jsonl`, or in the one of the variable `ARCADE_SCORES`.
 - `templates` holds the pages.
 - `mazes.php` returns the mazes, with their names.
 - `play.php` is the game of the terminal.
-- `tests.php` plays the rounds whose results are the same in [dotnet](../dotnet) and in [angular](../angular).
+- `tests.php` checks the objects, and plays the rounds whose results are the same in [dotnet](../dotnet) and in [angular](../angular).
 - `web-tests.php` starts a server on the port 8090, and visits it as a browser does.
 
 ## Requirements
@@ -32,6 +39,7 @@ Play some moves in the terminal, with the letters `U`, `D`, `L` and `R`:
 
 ```bash
 php play.php RRDDRR
+php play.php DDRRRR tunnel
 ```
 
 Run the tests:

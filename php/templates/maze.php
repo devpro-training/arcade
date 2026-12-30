@@ -14,7 +14,7 @@ require 'top.php';
 ?>
 <h2><?= text($name) ?>: <?= $round->score ?> points</h2>
 
-<div class="board" role="img" aria-label="Maze">
+<div class="board" style="--columns: <?= count($board[0]) ?>" role="img" aria-label="Maze">
 <?php foreach (array_merge(...$board) as $tile): ?>
     <span class="<?= $looks[$tile] ?>"></span>
 <?php endforeach ?>
@@ -29,17 +29,19 @@ require 'top.php';
 <?php endforeach ?>
 </form>
 <?php else: ?>
-<p><?= $round->outcome === Outcome::Cleared ? 'The maze is clear!' : 'The ghost wins.' ?></p>
+<p><?= $round->outcome->message() ?>.</p>
 <?php endif ?>
 
-<form method="post" action="/again">
+<form method="post" action="/round">
     <?= tokenField() ?>
 
-    <button>Play again</button>
+    <input type="hidden" name="name" value="<?= text($name) ?>">
+    <button name="maze" value="<?= text($maze) ?>">Play again</button>
 </form>
 <form method="post" action="/leave">
     <?= tokenField() ?>
 
     <button>Leave</button>
 </form>
+<?php require 'scores.php' ?>
 <?php require 'bottom.php' ?>

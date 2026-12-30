@@ -9,4 +9,13 @@ enum Outcome
     case Playing;
     case Cleared;
     case Caught;
+
+    public function message(): string
+    {
+        return match ($this) {
+            self::Playing => 'The round goes on',
+            self::Cleared => 'The maze is clear',
+            self::Caught => 'The ghost wins',
+        };
+    }
 }

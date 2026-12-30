@@ -6,10 +6,10 @@ namespace Arcade;
 
 const POINTS = ['.' => 10, 'c' => 50];
 
-/** @param list<string> $tiles */
-function play(array $tiles, string $moves): Round
+function play(Maze $maze, string $moves): Round
 {
-    $player = new Position(1, 1);
+    $tiles = str_replace('S', '.', $maze->rows);
+    $player = $maze->start;
     $score = 0;
     $outcome = Outcome::Playing;
 

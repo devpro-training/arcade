@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Arcade\Outcome;
+use Arcade\MazeLibrary;
 
 use function Arcade\play;
 
 require __DIR__ . '/src/arcade.php';
 
-$mazes = require __DIR__ . '/mazes.php';
-$round = play($mazes['first'], $argv[1] ?? '');
+$mazes = new MazeLibrary(require __DIR__ . '/mazes.php');
+$round = play($mazes->find($argv[2] ?? 'first'), $argv[1] ?? '');
 
 $board = $round->tiles;
 $board[$round->player->row][$round->player->column] = '@';
@@ -24,8 +24,4 @@ echo strtr(implode("\n", $board), [
     ' ' => '⬛ ',
 ]), "\n";
 
-echo match ($round->outcome) {
-    Outcome::Playing => "{$round->dotsLeft} dots left",
-    Outcome::Cleared => 'The maze is clear',
-    Outcome::Caught => 'The ghost wins',
-}, ", {$round->score} points\n";
+echo "{$round->outcome->message()}: {$round->score} points, {$round->dotsLeft} dots left\n";

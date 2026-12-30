@@ -2,13 +2,25 @@
 
 declare(strict_types=1);
 
+use Arcade\FileScores;
+use Arcade\InvalidMaze;
+use Arcade\InvalidName;
+use Arcade\Maze;
+use Arcade\MazeLibrary;
+use Arcade\MemoryScores;
+use Arcade\OnePerPlayer;
 use Arcade\Outcome;
+use Arcade\Player;
+use Arcade\Score;
+use Arcade\ScoreTable;
+use Arcade\UnknownMaze;
 
 use function Arcade\play;
 
 require __DIR__ . '/src/arcade.php';
 
-$maze = (require __DIR__ . '/mazes.php')['first'];
+$mazes = new MazeLibrary(require __DIR__ . '/mazes.php');
+$tests = [];
 
 // holds the rounds that the arcade in .NET and in Angular play too
 $rounds = [
@@ -18,15 +30,85 @@ $rounds = [
     'a letter that means nothing changes nothing' => ['r?r', 30, Outcome::Playing],
 ];
 
-$failures = 0;
-
 foreach ($rounds as $name => [$moves, $score, $outcome]) {
-    $round = play($maze, $moves);
-    $passed = $round->score === $score && $round->outcome === $outcome;
-    $failures += $passed ? 0 : 1;
+    $tests[$name] = function () use ($mazes, $moves, $score, $outcome): bool {
+        $round = play($mazes->find('first'), $moves);
 
-    echo $passed ? '✓' : '✗', " {$name}: {$round->score} points, {$round->outcome->name}\n";
+        return $round->score === $score && $round->outcome === $outcome;
+    };
 }
 
-echo count($rounds) - $failures, " passed, {$failures} failed\n";
+$tests['every maze of the arcade is right'] = fn () => array_map($mazes->find(...), $mazes->names) !== [];
+$tests['an unknown maze is refused'] = fn () => refuses(UnknownMaze::class, fn () => $mazes->find('nothing'));
+$tests['a maze with no start is refused'] = fn () => refuses(InvalidMaze::class, fn () => new Maze('empty', ['###']));
+$tests['a maze with a short line is refused'] = fn () => refuses(InvalidMaze::class, fn () => new Maze('short', ['#S#', '#']));
+$tests['a player has a name'] = fn () => refuses(InvalidName::class, fn () => new Player('  '));
+
+$file = tempnam(sys_get_temp_dir(), 'scores');
+
+// gives the same questions to each table, because the arcade cannot see which one it has
+$tables = ['memory' => fn () => new MemoryScores(), 'file' => fn () => new FileScores($file)];
+
+foreach ($tables as $name => $create) {
+    $tests["the table in {$name} gives the best scores first"] = function () use ($create, $file): bool {
+        file_put_contents($file, '');
+        $table = $create();
+        fill($table);
+
+        return points($table->best(2)) === ['grace 150', 'grace 90'];
+    };
+    $tests["the table in {$name} can keep one score for each player"] = function () use ($create, $file): bool {
+        file_put_contents($file, '');
+        $table = new OnePerPlayer($create());
+        fill($table);
+
+        return points($table->best(2)) === ['grace 150', 'ada 70'];
+    };
+}
+
+$failures = 0;
+
+foreach ($tests as $name => $test) {
+    try {
+        $problem = $test() ? '' : ': wrong answer';
+    } catch (Throwable $error) {
+        $problem = ": {$error->getMessage()}";
+    }
+
+    $failures += $problem === '' ? 0 : 1;
+
+    echo $problem === '' ? '✓' : '✗', " {$name}{$problem}\n";
+}
+
+unlink($file);
+
+echo count($tests) - $failures, " passed, {$failures} failed\n";
 exit($failures === 0 ? 0 : 1);
+
+/** @param class-string<Throwable> $error */
+function refuses(string $error, callable $action): bool
+{
+    try {
+        $action();
+    } catch (Throwable $thrown) {
+        return $thrown instanceof $error;
+    }
+
+    return false;
+}
+
+function fill(ScoreTable $table): void
+{
+    $table->add(new Score('ada', 'first', 70, 'RRDDRR'));
+    $table->add(new Score('grace', 'first', 90, 'RRDDRRUU'));
+    $table->add(new Score('grace', 'first', 150, 'RRDDRRUURRDD'));
+}
+
+/**
+ * @param list<Score> $scores
+ * @return list<string>
+ */
+function points(array $scores): array
+{
+    return array_map(fn (Score $score) => "{$score->player} {$score->points}", $scores);
+}
