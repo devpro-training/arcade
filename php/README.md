@@ -9,14 +9,16 @@ The maze in a web page with no JavaScript, or in a terminal.
 - `Position` is a square of the maze, and `Round` is the state of a round.
 - `Maze` and `Player` refuse a wrong content, and `MazeLibrary` finds a maze by its name.
 - `ScoreTable` is the interface of the scores.
-  `MemoryScores` and `FileScores` keep them, and `OnePerPlayer` shows the best one of each player.
+  `MemoryScores`, `FileScores` and `DatabaseScores` keep them, and `OnePerPlayer` shows the best one of each player.
 - `Pages` answers the requests, with the library and the table that it receives.
+- `Players` opens and creates the accounts, and keeps only the hash of a password.
+- `Database` opens the database and runs the files of `migrations`, each one once.
 - `VisitorMistake` marks the errors whose message is for the visitor.
 - `src/web.php` holds the tools of a page: the session, the token of the forms, and the protection of a text.
 - `composer.json` says how to load these files and which libraries the arcade needs, and `composer.lock` holds their exact versions.
 - `public/index.php` receives every request, creates the objects, and catches the errors.
   Only the folder `public` is open to the visitors.
-- `data` holds the scores, in the file `scores.jsonl`, or in the one of the variable `ARCADE_SCORES`.
+- `database.php` opens `data/arcade.sqlite`, or the address of the variable `ARCADE_DATABASE`, such as `sqlite:/tmp/arcade.sqlite`.
 - The log goes to the console, or to the file of the variable `ARCADE_LOG`.
 - `templates` holds the pages.
 - `mazes.php` returns the mazes, with their names.
@@ -26,7 +28,7 @@ The maze in a web page with no JavaScript, or in a terminal.
 
 ## Requirements
 
-PHP 8.5 or a later version, with the extensions `curl` and `mbstring`, which the official image has.
+PHP 8.5 or a later version, with the extensions `curl`, `mbstring` and `pdo_sqlite`, which the official image has.
 [Composer](https://getcomposer.org) 2 installs the libraries.
 
 ## Commands
@@ -35,6 +37,12 @@ Install the libraries:
 
 ```bash
 composer install
+```
+
+Create the database, or change its structure after an update:
+
+```bash
+php migrate.php
 ```
 
 Start the web server of PHP on `http://localhost:8080`, for a workstation only:

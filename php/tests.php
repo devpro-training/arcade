@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Arcade\Database;
+use Arcade\DatabaseScores;
 use Arcade\FileScores;
 use Arcade\InvalidMaze;
 use Arcade\InvalidName;
@@ -11,9 +13,12 @@ use Arcade\MemoryScores;
 use Arcade\OnePerPlayer;
 use Arcade\Outcome;
 use Arcade\Player;
+use Arcade\Players;
 use Arcade\Score;
 use Arcade\ScoreTable;
 use Arcade\UnknownMaze;
+use Arcade\WeakPassword;
+use Arcade\WrongPassword;
 
 use function Arcade\play;
 
@@ -47,7 +52,11 @@ $tests['a player has a name'] = fn () => refuses(InvalidName::class, fn () => ne
 $file = tempnam(sys_get_temp_dir(), 'scores');
 
 // gives the same questions to each table, because the arcade cannot see which one it has
-$tables = ['memory' => fn () => new MemoryScores(), 'file' => fn () => new FileScores($file)];
+$tables = [
+    'memory' => fn () => new MemoryScores(),
+    'file' => fn () => new FileScores($file),
+    'the database' => fn () => new DatabaseScores(emptyDatabase()),
+];
 
 foreach ($tables as $name => $create) {
     $tests["the table in {$name} gives the best scores first"] = function () use ($create, $file): bool {
@@ -65,6 +74,31 @@ foreach ($tables as $name => $create) {
         return points($table->best(2)) === ['grace 150', 'ada 70'];
     };
 }
+
+$tests['a change of the database happens once'] = fn () => Database::migrate(emptyDatabase()) === [];
+$tests['the history has the rounds of one player, with their dates'] = function (): bool {
+    $table = new DatabaseScores(emptyDatabase());
+    fill($table);
+
+    return points($table->roundsOf('grace')) === ['grace 150', 'grace 90'] && $table->roundsOf('ada')[0]->playedAt !== null;
+};
+$tests['a name with SQL inside finds nothing'] = function (): bool {
+    $table = new DatabaseScores(emptyDatabase());
+    fill($table);
+
+    return $table->roundsOf("' OR '1' = '1") === [];
+};
+$tests['an account opens with its own password only'] = function (): bool {
+    $players = new Players(emptyDatabase());
+    $players->enter(new Player('ada'), 'engine-1843');
+    $players->enter(new Player('ada'), 'engine-1843');
+
+    return refuses(WrongPassword::class, fn () => $players->enter(new Player('ada'), 'engine-1844'));
+};
+$tests['a short password is refused'] = fn () => refuses(
+    WeakPassword::class,
+    fn () => new Players(emptyDatabase())->enter(new Player('ada'), 'ada'),
+);
 
 $failures = 0;
 
@@ -95,6 +129,14 @@ function refuses(string $error, callable $action): bool
     }
 
     return false;
+}
+
+function emptyDatabase(): PDO
+{
+    $database = Database::open('sqlite::memory:');
+    Database::migrate($database);
+
+    return $database;
 }
 
 function fill(ScoreTable $table): void

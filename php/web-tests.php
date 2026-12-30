@@ -36,6 +36,13 @@ final class Visitor
         return $this->ask($address);
     }
 
+    public function play(string $name, string $maze): string
+    {
+        $this->send('/enter', ['name' => $name, 'password' => "{$name}-password"]);
+
+        return $this->send('/round', ['maze' => $maze]);
+    }
+
     private function ask(string $address): string
     {
         curl_setopt($this->browser, CURLOPT_URL, $this->arcade . $address);
@@ -47,13 +54,16 @@ final class Visitor
 }
 
 $address = '127.0.0.1:8090';
-$file = tempnam(sys_get_temp_dir(), 'scores');
+$file = tempnam(sys_get_temp_dir(), 'arcade');
 $log = tempnam(sys_get_temp_dir(), 'log');
+putenv("ARCADE_DATABASE=sqlite:{$file}");
+putenv("ARCADE_LOG={$log}");
+passthru(PHP_BINARY . ' ' . __DIR__ . '/migrate.php');
+
 $server = proc_open(
     [PHP_BINARY, '-S', $address, '-t', __DIR__ . '/public'],
     [2 => ['file', '/dev/null', 'w']],
     $pipes,
-    env_vars: [...getenv(), 'ARCADE_SCORES' => $file, 'ARCADE_LOG' => $log],
 );
 
 // waits for the server, which needs some milliseconds to listen
@@ -64,22 +74,22 @@ fclose($line);
 
 $tests = [
     'each visitor has a round' => function (Visitor $ada, Visitor $linus): bool {
-        $ada->send('/round', ['name' => 'ada', 'maze' => 'first']);
-        $linus->send('/round', ['name' => 'linus', 'maze' => 'first']);
+        $ada->play('ada', 'first');
+        $linus->play('linus', 'first');
         $ada->send('/moves', ['direction' => 'R']);
 
         return str_contains($ada->open('/'), 'ada: 20 points') && str_contains($linus->open('/'), 'linus: 10 points');
     },
     'a direction that does not exist changes nothing' => function (Visitor $ada): bool {
-        $ada->send('/round', ['name' => 'ada', 'maze' => 'first']);
+        $ada->play('ada', 'first');
 
         return str_contains($ada->send('/moves', ['direction' => 'X']), 'ada: 10 points');
     },
     'a name is a text, and never a script' => function (Visitor $ghost): bool {
-        return !str_contains($ghost->send('/round', ['name' => '<script>x()</script>', 'maze' => 'first']), '<script>');
+        return !str_contains($ghost->play('<script>x()</script>', 'first'), '<script>');
     },
     'a form of another site is refused' => function (Visitor $ada): bool {
-        $ada->send('/round', ['name' => 'ada', 'maze' => 'first']);
+        $ada->play('ada', 'first');
         $ada->send('/moves', ['direction' => 'R']);
         $ada->send('/leave', ['token' => '']);
 
@@ -87,26 +97,39 @@ $tests = [
     },
     'the table keeps the best score of a player' => function (Visitor $grace): bool {
         foreach (['tunnel' => 'DDRRRRD', 'twins' => 'DD'] as $maze => $moves) {
-            $grace->send('/round', ['name' => 'grace', 'maze' => $maze]);
+            $grace->play('grace', $maze);
 
             foreach (str_split($moves) as $direction) {
                 $page = $grace->send('/moves', ['direction' => $direction]);
             }
         }
 
-        return str_contains($page, 'grace, 70 points in tunnel') && !str_contains($page, 'grace, 20 points');
+        return str_contains($page, 'grace</a>, 70 points in tunnel') && !str_contains($page, 'grace</a>, 20 points');
     },
     'a mistake gives a message, and no detail of the code' => function (Visitor $ada): bool {
-        $page = $ada->send('/round', ['name' => 'ada', 'maze' => 'nothing']);
+        $page = $ada->play('ada', 'nothing');
 
         return $ada->status === 404 && str_contains($page, 'There is no maze nothing') && !str_contains($page, '.php');
     },
+    'a name opens with its own password only' => function (Visitor $ada, Visitor $thief): bool {
+        $ada->play('ada', 'first');
+        $page = $thief->send('/enter', ['name' => 'ada', 'password' => 'not-the-password']);
+
+        return $thief->status === 403 && str_contains($page, 'This name has another password');
+    },
+    'the history gives the rounds of a player, and no secret' => function (Visitor $ada): bool {
+        $attack = "' UNION SELECT name, password_hash, 0, '', '' FROM players --";
+
+        return str_contains($ada->open('/rounds?player=grace'), '70 points in tunnel')
+            && !str_contains($ada->open('/rounds?player=' . urlencode($attack)), '$2y$');
+    },
     'a problem of ours is in the log, and not in the page' => function (Visitor $ada) use ($file, $log): bool {
-        file_put_contents($file, 'oops');
+        // comes last, because no other test works without this table
+        PDO::connect("sqlite:{$file}")->exec('DROP TABLE scores');
         $page = $ada->open('/');
 
         return $ada->status === 500 && !str_contains($page, '.php')
-            && str_contains(file_get_contents($log), 'FileScores.php');
+            && str_contains(file_get_contents($log), 'no such table');
     },
 ];
 

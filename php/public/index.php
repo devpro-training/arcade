@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-use Arcade\FileScores;
+use Arcade\DatabaseScores;
 use Arcade\ForeignForm;
 use Arcade\MazeLibrary;
 use Arcade\OnePerPlayer;
 use Arcade\Pages;
+use Arcade\Players;
 use Arcade\VisitorMistake;
 use Monolog\Formatter\JsonFormatter;
 use Monolog\Handler\StreamHandler;
@@ -19,10 +20,8 @@ use function Arcade\show;
 require __DIR__ . '/../vendor/autoload.php';
 
 $mazes = new MazeLibrary(require __DIR__ . '/../mazes.php');
-$scores = new FileScores(getenv('ARCADE_SCORES') ?: __DIR__ . '/../data/scores.jsonl');
 $output = new StreamHandler(getenv('ARCADE_LOG') ?: 'php://stderr')->setFormatter(new JsonFormatter());
 $log = new Logger('arcade', [$output]);
-$pages = new Pages($mazes, new OnePerPlayer($scores), $log);
 
 openSession();
 
@@ -30,6 +29,10 @@ $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 try {
+    $database = require __DIR__ . '/../database.php';
+    $scores = new DatabaseScores($database);
+    $pages = new Pages($mazes, new OnePerPlayer($scores), $scores, new Players($database), $log);
+
     if ($method === 'POST' && !isOurForm()) {
         throw new ForeignForm('This form does not come from the arcade');
     }

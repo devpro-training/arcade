@@ -11,6 +11,7 @@ final readonly class Score
         public string $maze,
         public int $points,
         public string $moves,
+        public ?string $playedAt = null,
     ) {
     }
 }

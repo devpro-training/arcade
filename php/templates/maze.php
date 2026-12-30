@@ -35,7 +35,6 @@ require 'top.php';
 <form method="post" action="/round">
     <?= tokenField() ?>
 
-    <input type="hidden" name="name" value="<?= text($name) ?>">
     <button name="maze" value="<?= text($maze) ?>">Play again</button>
 </form>
 <form method="post" action="/leave">

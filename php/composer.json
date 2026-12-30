@@ -6,7 +6,8 @@
     "require": {
         "php": "^8.5",
         "monolog/monolog": "^3.0",
-        "psr/log": "^3.0"
+        "psr/log": "^3.0",
+        "ext-pdo_sqlite": "*"
     },
     "autoload": {
         "psr-4": {
