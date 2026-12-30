@@ -11,6 +11,8 @@ The components are in `src/app`, and the rules know nothing about Angular:
 - `Game` is the service that keeps the maze and the moves, for all the components.
 - `ArcadeApi` is the service that asks the API for the mazes and the scores, and sends a round.
 - `Account` is the service that knows who plays, and it opens and closes the session.
+- `Live` is the service that listens to the messages of the API, and connects again after a failure.
+- `headlines` makes a text of three seconds from each new score.
 - `patience` is the interceptor that tries a `GET` again when the API does not answer.
 - `routes.ts` joins each address to a page, and loads the scores and the replay only when somebody opens them.
 - `App` has the menu, and the place where the router puts the page.
@@ -45,6 +47,12 @@ node stand-in/server.mts
 ```
 
 It starts with the player `grace` and the password `a ghost ate my cherry`, and `DELAY=2000` makes it slow.
+
+A guest can play from the terminal, one round for each argument, to see the table move:
+
+```bash
+node stand-in/guest.mts RR RRDD
+```
 
 ## Commands
 

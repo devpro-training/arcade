@@ -2,8 +2,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { NEVER } from 'rxjs';
 import { firstMaze } from './first-maze';
 import { Game } from './game';
+import { Live } from './live';
 import { routes } from './routes';
 
 describe('routes', () => {
@@ -11,7 +13,11 @@ describe('routes', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClientTesting(), provideRouter(routes, withComponentInputBinding())],
+      providers: [
+        provideHttpClientTesting(),
+        provideRouter(routes, withComponentInputBinding()),
+        { provide: Live, useValue: { messages: NEVER } },
+      ],
     });
     harness = await RouterTestingHarness.create('/');
     const arcade = TestBed.inject(HttpTestingController);
