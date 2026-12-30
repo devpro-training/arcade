@@ -1,16 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { ArcadeApi } from './arcade-api';
-import { Game } from './game';
 
 @Component({
-  selector: 'app-maze-list',
+  selector: 'app-waiting',
   template: `
     @if (mazes.hasValue()) {
-      @for (maze of mazes.value(); track maze.name) {
-        <button type="button" (click)="game.start(maze)">{{ maze.name }}</button>
-      } @empty {
-        <p>There is no maze today.</p>
-      }
+      <ng-content />
     } @else if (mazes.error()) {
       <p role="alert">The arcade does not answer.</p>
       <button type="button" (click)="api.reload()">Try again</button>
@@ -19,8 +14,7 @@ import { Game } from './game';
     }
   `,
 })
-export class MazeList {
+export class Waiting {
   protected readonly api = inject(ArcadeApi);
   protected readonly mazes = this.api.mazes;
-  protected readonly game = inject(Game);
 }

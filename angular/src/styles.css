@@ -11,3 +11,13 @@ button {
   padding: 0.5rem 1rem;
   font: inherit;
 }
+
+a {
+  margin: 0 0.5rem;
+  color: #ffd84d;
+}
+
+a[aria-current='page'] {
+  color: inherit;
+  text-decoration: none;
+}

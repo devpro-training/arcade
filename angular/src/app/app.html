@@ -1,31 +1,7 @@
 <h1>Arcade</h1>
-<app-maze-list />
+<nav>
+  <a routerLink="/">Mazes</a>
+  <a routerLink="/scores" ariaCurrentWhenActive="page" routerLinkActive>Scores</a>
+</nav>
 
-@if (game.round(); as round) {
-  <app-score-line />
-  <app-board [round]="round" />
-
-  @let outcome = round.outcome;
-
-  @switch (outcome) {
-    @case ('playing') {
-      <app-gamepad (move)="game.move($event)" />
-    }
-    @case ('cleared') {
-      <p>The maze is clear!</p>
-      <app-save-round />
-      <button type="button" (click)="game.start()">Play again</button>
-    }
-    @case ('caught') {
-      <app-save-round />
-      <app-continue (coin)="game.start()" />
-    }
-    @default never;
-  }
-
-  <button type="button" [disabled]="!game.moves().length" (click)="game.rewind()">Rewind</button>
-} @else {
-  <p>Choose a maze.</p>
-}
-
-<app-score-table />
+<router-outlet />

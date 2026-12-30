@@ -1,19 +1,22 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { firstMaze } from './first-maze';
+import { routes } from './routes';
 
-describe('App', () => {
-  let fixture: ComponentFixture<App>;
+describe('MazePage', () => {
+  let harness: RouterTestingHarness;
   let page: HTMLElement;
   let arcade: HttpTestingController;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClientTesting(), provideRouter(routes, withComponentInputBinding())],
+    });
     arcade = TestBed.inject(HttpTestingController);
-    fixture = TestBed.createComponent(App);
-    page = fixture.nativeElement;
-    fixture.detectChanges();
+    harness = await RouterTestingHarness.create('/mazes/first');
+    page = harness.fixture.nativeElement;
   });
 
   afterEach(() => arcade.verify());
@@ -21,21 +24,20 @@ describe('App', () => {
   async function open() {
     arcade.expectOne('/api/mazes').flush([firstMaze]);
     arcade.expectOne('/api/scores?top=5').flush([]);
-    await fixture.whenStable();
-    await click('first');
+    await harness.fixture.whenStable();
   }
 
   async function press(arrows: string) {
     for (const arrow of arrows.split(' ')) {
       document.dispatchEvent(new KeyboardEvent('keydown', { key: `Arrow${arrow}` }));
     }
-    await fixture.whenStable();
+    await harness.fixture.whenStable();
   }
 
   async function click(name: string) {
     const buttons = [...page.querySelectorAll('button')];
     buttons.find((button) => button.textContent === name)!.click();
-    await fixture.whenStable();
+    await harness.fixture.whenStable();
   }
 
   const toTheGhost = 'Right Right Down Down Right Right Up Up Right Right Down Down';
@@ -49,11 +51,11 @@ describe('App', () => {
   it('asks again when the arcade does not answer', async () => {
     arcade.expectOne('/api/mazes').error(new ProgressEvent('error'));
     arcade.expectOne('/api/scores?top=5').error(new ProgressEvent('error'));
-    await fixture.whenStable();
+    await harness.fixture.whenStable();
     expect(page.textContent).toContain('The arcade does not answer.');
 
     page.querySelector('button')!.click();
-    fixture.detectChanges();
+    harness.detectChanges();
     await open();
     expect(page.textContent).toContain('Score: 10');
   });

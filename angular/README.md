@@ -11,8 +11,13 @@ The components are in `src/app`, and the rules know nothing about Angular:
 - `Game` is the service that keeps the maze and the moves, for all the components.
 - `ArcadeApi` is the service that asks the API for the mazes and the scores, and sends a round.
 - `patience` is the interceptor that tries a `GET` again when the API does not answer.
-- `App` reads the keyboard, and shows what each moment of the game needs.
-- `MazeList`, `ScoreLine`, `ScoreTable` and `SaveRound` show the mazes, the score, the best scores and the button that saves.
+- `routes.ts` joins each address to a page, and loads the scores and the replay only when somebody opens them.
+- `App` has the menu, and the place where the router puts the page.
+- `Lobby` lists the mazes, and `NotFound` answers a wrong address.
+- `MazePage` starts the maze of its address, reads the keyboard, and shows what each moment of the game needs.
+- `Replay` plays again the round that is in its address, such as `/replay/first/RRDD`.
+- `ScoreLine`, `ScoreTable` and `SaveRound` show the score, the best scores and the button that saves.
+- `Waiting` tells the player that the mazes are on their way, or that the API does not answer.
 - `Board` draws a round.
 - `Gamepad` sends a direction to its parent.
 - `Continue` counts down after the ghost, and sends a coin to its parent.

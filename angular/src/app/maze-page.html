@@ -1,0 +1,31 @@
+<h2>{{ name() }}</h2>
+
+@if (maze() && game.round(); as round) {
+  <app-score-line />
+  <app-board [round]="round" />
+
+  @let outcome = round.outcome;
+
+  @switch (outcome) {
+    @case ('playing') {
+      <app-gamepad (move)="game.move($event)" />
+    }
+    @case ('cleared') {
+      <p>The maze is clear!</p>
+      <app-save-round />
+      <button type="button" (click)="game.start()">Play again</button>
+    }
+    @case ('caught') {
+      <app-save-round />
+      <app-continue (coin)="game.start()" />
+    }
+    @default never;
+  }
+
+  <button type="button" [disabled]="!game.moves().length" (click)="game.rewind()">Rewind</button>
+} @else {
+  <app-waiting>
+    <p>There is no maze with this name.</p>
+    <a routerLink="/">All the mazes</a>
+  </app-waiting>
+}
