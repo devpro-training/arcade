@@ -1,0 +1,22 @@
+<h1>Arcade</h1>
+<p>Score: {{ round().score }}. Dots left: {{ round().dotsLeft }}.</p>
+
+<app-board [round]="round()" />
+
+@let outcome = round().outcome;
+
+@switch (outcome) {
+  @case ('playing') {
+    <app-gamepad (move)="move($event)" />
+  }
+  @case ('cleared') {
+    <p>The maze is clear!</p>
+    <button type="button" (click)="start()">Play again</button>
+  }
+  @case ('caught') {
+    <app-continue (coin)="start()" />
+  }
+  @default never;
+}
+
+<button type="button" [disabled]="moves().length === 0" (click)="rewind()">Rewind</button>

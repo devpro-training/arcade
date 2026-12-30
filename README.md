@@ -9,11 +9,12 @@ Each course adds one part to it.
 
 The `main` branch has the current code of the arcade, with one folder for each path.
 
-Folder           | Application
------------------|---------------------------------------------
-[dotnet](dotnet) | The game and its rules, played in a terminal or with a web API
+Folder             | Application
+-------------------|---------------------------------------------------------------
+[dotnet](dotnet)   | The game and its rules, played in a terminal or with a web API
+[angular](angular) | The game in the browser
 
-The paths `angular`, `php` and `symfony` come with their first course.
+The paths `php` and `symfony` come with their first course.
 
 ## Lessons
 
@@ -30,6 +31,7 @@ Tag                           | What the lesson adds
 `dotnet-06-tests`             | Tests of the API, a maze of the day with its clock, and mutants
 `dotnet-07-security`          | Accounts, sessions, and what each player can do
 `dotnet-08-realtime`          | A screen that moves by itself, and work in the back
+`angular-01-components`       | The maze in the browser, with components and signals
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

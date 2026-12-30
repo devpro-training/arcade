@@ -25,3 +25,9 @@ jobs:
     with:
       dotnet-version: "10.0"
       working-directory: dotnet
+
+  angular-arcade:
+    name: Angular
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
+    with:
+      working-directory: angular

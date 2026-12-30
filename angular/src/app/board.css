@@ -1,0 +1,47 @@
+:host {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 3rem);
+  grid-auto-rows: 3rem;
+  justify-content: center;
+}
+
+span {
+  display: grid;
+  place-items: center;
+}
+
+.wall {
+  background: #1d2b9c;
+  border: 2px solid #5468ff;
+  border-radius: 0.5rem;
+}
+
+.dot::before,
+.cherry::before,
+.player::before,
+.ghost::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #ffd9b3;
+}
+
+.cherry::before {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: #ff3b5c;
+}
+
+.player::before {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: conic-gradient(from 130deg, #ffe600 280deg, transparent 0);
+}
+
+.ghost::before {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50% 50% 0.25rem 0.25rem;
+  background: #ff8ad8;
+}
