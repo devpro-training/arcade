@@ -25,11 +25,12 @@ public static class RoundEndpoints
             .Select(round => new SavedRoundAnswer(round.Id, round.Maze, round.Points, round.PlayedAt))
             .ToListAsync());
 
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(int id, ClaimsPrincipal user, ArcadeDb db)
+    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(int id, ClaimsPrincipal user, ArcadeDb db, TableNews news)
     {
         var deleted = await db.Rounds
             .Where(round => round.Id == id && round.Player.Name == user.Identity!.Name)
             .ExecuteDeleteAsync();
+        news.Tell();
 
         return deleted == 0
             ? TypedResults.Problem($"No round {id}", statusCode: StatusCodes.Status404NotFound)

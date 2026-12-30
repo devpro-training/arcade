@@ -33,7 +33,7 @@ public static class ScoreEndpoints
         TypedResults.Ok(await cabinet.TopAsync(top));
 
     private static async Task<Results<Created<RoundAnswer>, ProblemHttpResult>> PlayAsync(
-        RoundRequest round, ClaimsPrincipal user, Cabinet cabinet)
+        RoundRequest round, ClaimsPrincipal user, Cabinet cabinet, TableNews news)
     {
         var player = new Player(user.Identity!.Name!);
         var outcome = await cabinet.PlayAsync(round.Maze, player, round.Moves);
@@ -42,6 +42,8 @@ public static class ScoreEndpoints
         {
             return TypedResults.Problem($"No maze {round.Maze}", statusCode: StatusCodes.Status404NotFound);
         }
+
+        news.Tell();
 
         var ending = outcome switch
         {
@@ -53,9 +55,10 @@ public static class ScoreEndpoints
         return TypedResults.Created((string?)null, new RoundAnswer(player.Name, round.Maze, outcome.Score, ending));
     }
 
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(string player, ArcadeDb db)
+    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(string player, ArcadeDb db, TableNews news)
     {
         var deleted = await db.Players.Where(saved => saved.Name == player).ExecuteDeleteAsync();
+        news.Tell();
 
         return deleted == 0
             ? TypedResults.Problem($"No player {player}", statusCode: StatusCodes.Status404NotFound)

@@ -14,6 +14,7 @@ Several mazes, drawn in text files and played in the terminal or with a web API,
   - `ScoreTable` saves a round, and gives the best one of each player in each maze.
 - `Arcade.Terminal` connects the parts and reads the settings, then plays a round and shows the table.
 - `Arcade.Api` offers the mazes and the scores over HTTP, with the same parts, and asks who plays.
+- `Arcade.Screen` shows the best scores on another machine, and changes when somebody plays.
 - `Arcade.Game.Tests` checks the rules, the mazes and the table of scores.
 - `Arcade.Api.Tests` checks the API with a database and mazes of its own.
 
@@ -74,6 +75,7 @@ Request                   | Answer
 `POST /account/sign-out`  | Ends the session
 `GET /account`            | The name of the person, and the role
 `GET /openapi/v1.json`    | The description of the API
+`/live`                   | The connection of the screens, with SignalR
 
 A round has a maze and moves, and the server calculates the points.
 The player is the person of the session:
@@ -84,9 +86,23 @@ The player is the person of the session:
 
 An error is a JSON object in the format of [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), with a `title`, a `status` and often a `detail` or `errors`.
 
+### Screens
+
+A screen connects to the API, and shows each new table and the maze of the day at midnight, in UTC:
+
+```bash
+dotnet run --project Arcade.Screen -- http://127.0.0.1:5080
+```
+
+`TableService` sends the table after a round or a deletion, and `MidnightService` sends the maze.
+Nobody keeps a message for a screen that is away, so the screen asks for everything again when the server comes back.
+The terminal writes in the database with no message, so a screen sees its rounds with the next table.
+
+One server only: a second one needs a Redis backplane for its screens, and would announce the maze a second time.
+
 ### Accounts and roles
 
-The mazes, the best scores, the description of the API, the creation of an account and the sign-in are open.
+The mazes, the best scores, the description of the API, the connection of the screens, the creation of an account and the sign-in are open.
 Every other address needs a session, because the fallback policy of `Security.cs` closes what nobody opened.
 
 An account has a name and a password, with 15 characters or more:

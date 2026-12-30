@@ -53,6 +53,8 @@ public class RightsTests(ArcadeApi api) : IClassFixture<ArcadeApi>
 
         Assert.Equal(
             [
+                " /live",
+                " /live/negotiate",
                 "GET /mazes/",
                 "GET /mazes/today",
                 "GET /mazes/{name}",

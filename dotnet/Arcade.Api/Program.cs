@@ -17,6 +17,11 @@ builder.Services.AddScoped<IScoreTable, ScoreTable>();
 builder.Services.AddScoped<Cabinet>();
 builder.Services.AddScoped<DailyMaze>();
 
+builder.Services.AddSignalR();
+builder.Services.AddSingleton<TableNews>();
+builder.Services.AddHostedService<TableService>();
+builder.Services.AddHostedService<MidnightService>();
+
 builder.Services.AddSecurity();
 builder.Services.AddValidation();
 builder.Services.AddProblemDetails();
@@ -36,5 +41,6 @@ app.MapAccount();
 app.MapMazes();
 app.MapScores();
 app.MapRounds();
+app.MapHub<LiveHub>("/live").AllowAnonymous();
 
 app.Run();

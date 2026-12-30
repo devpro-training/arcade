@@ -29,6 +29,7 @@ Tag                           | What the lesson adds
 `dotnet-05-ef-core`           | The scores in a database, with Entity Framework Core
 `dotnet-06-tests`             | Tests of the API, a maze of the day with its clock, and mutants
 `dotnet-07-security`          | Accounts, sessions, and what each player can do
+`dotnet-08-realtime`          | A screen that moves by itself, and work in the back
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 
