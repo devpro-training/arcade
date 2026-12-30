@@ -2,6 +2,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { Account } from './account';
 import { firstMaze } from './first-maze';
 import { routes } from './routes';
 
@@ -17,6 +18,8 @@ describe('MazePage', () => {
     arcade = TestBed.inject(HttpTestingController);
     harness = await RouterTestingHarness.create('/mazes/first');
     page = harness.fixture.nativeElement;
+    TestBed.inject(Account);
+    arcade.expectOne('/api/account').flush({ name: 'ada', referee: false });
   });
 
   afterEach(() => arcade.verify());

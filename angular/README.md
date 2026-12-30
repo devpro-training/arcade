@@ -10,12 +10,15 @@ The components are in `src/app`, and the rules know nothing about Angular:
 - `round.ts` holds the rules: `play` takes a maze and all the moves, and gives the state of the round.
 - `Game` is the service that keeps the maze and the moves, for all the components.
 - `ArcadeApi` is the service that asks the API for the mazes and the scores, and sends a round.
+- `Account` is the service that knows who plays, and it opens and closes the session.
 - `patience` is the interceptor that tries a `GET` again when the API does not answer.
 - `routes.ts` joins each address to a page, and loads the scores and the replay only when somebody opens them.
 - `App` has the menu, and the place where the router puts the page.
 - `Lobby` lists the mazes, and `NotFound` answers a wrong address.
 - `MazePage` starts the maze of its address, reads the keyboard, and shows what each moment of the game needs.
 - `Replay` plays again the round that is in its address, such as `/replay/first/RRDD`.
+- `SignIn` and `Register` are the forms, and `FieldErrors` shows the messages of a field.
+- `signedIn` is the guard that sends a stranger to the sign-in, and `PlayerCard` is the page behind it.
 - `ScoreLine`, `ScoreTable` and `SaveRound` show the score, the best scores and the button that saves.
 - `Waiting` tells the player that the mazes are on their way, or that the API does not answer.
 - `Board` draws a round.
@@ -35,13 +38,13 @@ The development server sends the requests that start with `/api` to `http://127.
 Two servers can answer there:
 
 - The API in [dotnet](../dotnet).
-- The stand-in server, which needs only Node.js, and has one player who is always signed in:
+- The stand-in server, which needs only Node.js, and forgets its accounts and its scores when it stops:
 
 ```bash
 node stand-in/server.mts
 ```
 
-`DELAY=2000` makes it slow, and an empty `PLAYER` signs the player out.
+It starts with the player `grace` and the password `a ghost ate my cherry`, and `DELAY=2000` makes it slow.
 
 ## Commands
 

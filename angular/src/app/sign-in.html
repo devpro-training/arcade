@@ -1,0 +1,21 @@
+<h2>Sign in</h2>
+<form [formRoot]="door">
+  <label>
+    Name
+    <input autocomplete="username" [formField]="door.name" />
+  </label>
+  <app-field-errors [field]="door.name" />
+
+  <label>
+    Password
+    <input type="password" autocomplete="current-password" [formField]="door.password" />
+  </label>
+  <app-field-errors [field]="door.password" />
+
+  @for (error of door().errors(); track $index) {
+    <p role="alert">{{ error.message }}</p>
+  }
+
+  <button type="submit" [disabled]="door().submitting()">Sign in</button>
+</form>
+<a routerLink="/register" queryParamsHandling="preserve">Create an account</a>

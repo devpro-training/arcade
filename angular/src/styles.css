@@ -21,3 +21,17 @@ a[aria-current='page'] {
   color: inherit;
   text-decoration: none;
 }
+
+label {
+  display: block;
+}
+
+input {
+  margin: 0.5rem;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+[role='alert'] {
+  color: #ff8a8a;
+}

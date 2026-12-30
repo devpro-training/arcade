@@ -1,0 +1,20 @@
+<h2>Create an account</h2>
+<form [formRoot]="card">
+  <label>
+    Name
+    <input autocomplete="username" [formField]="card.name" />
+  </label>
+  <app-field-errors [field]="card.name" />
+
+  <label>
+    Password
+    <input type="password" autocomplete="new-password" [formField]="card.password" />
+  </label>
+  <app-field-errors [field]="card.password" />
+
+  @for (error of card().errors(); track $index) {
+    <p role="alert">{{ error.message }}</p>
+  }
+
+  <button type="submit" [disabled]="card().submitting()">Create the account</button>
+</form>
