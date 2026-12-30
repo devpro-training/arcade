@@ -13,7 +13,7 @@ Folder             | Application
 -------------------|---------------------------------------------------------------
 [dotnet](dotnet)   | The game and its rules, played in a terminal or with a web API
 [angular](angular) | The game in the browser
-[php](php)         | The rules of the game, played in a terminal
+[php](php)         | The game in a web page with no JavaScript, or in a terminal
 
 The path `symfony` comes with its first course.
 
@@ -39,6 +39,7 @@ Tag                           | What the lesson adds
 `angular-05-realtime`         | The table of the scores in real time, with SignalR and RxJS
 `angular-06-production`       | The build behind a web server, and tests in a real browser
 `php-01-language`             | The rules of the maze in PHP, played in a terminal
+`php-02-request`              | The maze in a web page, with a session and forms that another site cannot send
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

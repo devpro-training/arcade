@@ -8,3 +8,4 @@ require_once __DIR__ . '/Position.php';
 require_once __DIR__ . '/Outcome.php';
 require_once __DIR__ . '/Round.php';
 require_once __DIR__ . '/rules.php';
+require_once __DIR__ . '/web.php';
