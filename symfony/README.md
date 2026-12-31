@@ -7,6 +7,7 @@ The address of a page holds the moves of the round, so a round is a link.
 
 - `game` holds the rules of the maze, copied from [php](../php), and no file of it names Symfony.
 - `src/Cabinet.php` plays a round and keeps its score, for each entrance that needs it.
+- `src/Entity` holds the player and the round, `src/Repository` asks the database for them, and `src/Migrations` holds each change of its structure.
 - `src/Form` holds the form that sends a round and the rules of its fields, and `src/Validator` holds the rule of a finished round.
 - `src/Controller` answers the requests, `src/Command` answers the terminal, and `templates` holds the pages in Twig.
 - `config` holds the settings: `services.yaml` chooses the table of scores, and `packages/exceptions.yaml` gives the code 404 to an unknown maze.
@@ -18,6 +19,12 @@ Install the libraries:
 
 ```bash
 composer install
+```
+
+Create the database, or bring it to the last structure:
+
+```bash
+php bin/console doctrine:migrations:migrate
 ```
 
 Start the arcade, then open <http://localhost:8080>:
@@ -40,7 +47,7 @@ composer check
 
 ## Settings
 
-The variable `SCORES_FILE` gives the file of the scores, and its usual value is in `.env`.
+The variable `DATABASE_URL` gives the address of the database, and its usual value in `.env` is a file of SQLite in `var`, one for each environment.
 
 ## Secrets
 

@@ -14,17 +14,9 @@ services:
         factory: ['App\MazeFile', 'open']
         arguments: ['%kernel.project_dir%/mazes.php']
 
-    Arcade\FileScores:
-        arguments: ['%env(resolve:SCORES_FILE)%']
-
     # chooses the table for each class that asks for the interface
-    Arcade\ScoreTable: '@Arcade\FileScores'
+    Arcade\ScoreTable: '@App\Repository\PlayedRoundRepository'
 
     # keeps one line for each player, whatever the table below it
     Arcade\OnePerPlayer:
         decorates: Arcade\ScoreTable
-
-when@test:
-    services:
-        Arcade\MemoryScores: ~
-        Arcade\ScoreTable: '@Arcade\MemoryScores'

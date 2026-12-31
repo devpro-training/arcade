@@ -5,7 +5,7 @@
 {% block body %}
     <h2>Best players</h2>
     {% for score in scores %}
-        <p>{{ score.player }}, {{ score.points }} points in {{ score.maze }}, {{ score.playedAt|date('j F Y') }}</p>
+        <p><a href="{{ path('player', {name: score.player}) }}">{{ score.player }}</a>, {{ score.points }} points in {{ score.maze }}, {{ score.playedAt|date('j F Y') }}</p>
     {% else %}
         <p>Nobody has played yet.</p>
     {% endfor %}

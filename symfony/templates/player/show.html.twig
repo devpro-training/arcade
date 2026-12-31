@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ player.name }}, {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h2>{{ player.name }}: {{ player.rounds|length }} rounds</h2>
+    {% for round in player.rounds %}
+        <p><a href="{{ path('maze', {name: round.maze, moves: round.moves}) }}">{{ round.points }} points in {{ round.maze }}</a>, {{ round.playedAt|date('j F Y') }}</p>
+    {% endfor %}
+{% endblock %}
