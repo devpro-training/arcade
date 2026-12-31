@@ -15,6 +15,7 @@
             {% endfor %}
         {% else %}
             <a href="{{ path('maze', {name: maze.name}) }}">Play again</a>
+            <a href="{{ path('play', {maze: maze.name, moves: moves}) }}">Keep my score</a>
         {% endif %}
     </nav>
 {% endblock %}

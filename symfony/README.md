@@ -7,6 +7,7 @@ The address of a page holds the moves of the round, so a round is a link.
 
 - `game` holds the rules of the maze, copied from [php](../php), and no file of it names Symfony.
 - `src/Cabinet.php` plays a round and keeps its score, for each entrance that needs it.
+- `src/Form` holds the form that sends a round and the rules of its fields, and `src/Validator` holds the rule of a finished round.
 - `src/Controller` answers the requests, `src/Command` answers the terminal, and `templates` holds the pages in Twig.
 - `config` holds the settings: `services.yaml` chooses the table of scores, and `packages/exceptions.yaml` gives the code 404 to an unknown maze.
 - `tests` asks for the pages as a browser does, with no server.

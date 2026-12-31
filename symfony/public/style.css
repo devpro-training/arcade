@@ -66,3 +66,39 @@ nav a {
 a {
   color: #ffd84d;
 }
+
+form {
+  display: grid;
+  gap: 1rem;
+  justify-content: center;
+  text-align: left;
+}
+
+form > div,
+form > div > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+form ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #ff8ad8;
+}
+
+.help-text {
+  font-size: 1rem;
+}
+
+.notice {
+  color: #7dffb0;
+}

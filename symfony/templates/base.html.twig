@@ -9,6 +9,9 @@
 <body>
 <h1><a href="{{ path('mazes') }}">Arcade</a></h1>
 <main>
+    {% for message in app.flashes('notice') %}
+        <div class="notice" role="status">{{ message }}</div>
+    {% endfor %}
     {% block body %}{% endblock %}
 </main>
 </body>
