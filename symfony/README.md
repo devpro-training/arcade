@@ -6,8 +6,9 @@ The address of a page holds the moves of the round, so a round is a link.
 ## Content
 
 - `game` holds the rules of the maze, copied from [php](../php), and no file of it names Symfony.
-- `src/Controller` answers the requests, and `templates` holds the pages in Twig.
-- `config` holds the settings: `packages/exceptions.yaml` gives the code 404 to an unknown maze.
+- `src/Cabinet.php` plays a round and keeps its score, for each entrance that needs it.
+- `src/Controller` answers the requests, `src/Command` answers the terminal, and `templates` holds the pages in Twig.
+- `config` holds the settings: `services.yaml` chooses the table of scores, and `packages/exceptions.yaml` gives the code 404 to an unknown maze.
 - `tests` asks for the pages as a browser does, with no server.
 
 ## Commands
@@ -24,11 +25,21 @@ Start the arcade, then open <http://localhost:8080>:
 php -S localhost:8080 -t public
 ```
 
+Play a round in the terminal, and keep its score:
+
+```bash
+php bin/console arcade:play first RRDD --player ada
+```
+
 Run all the checks, as the pipeline does:
 
 ```bash
 composer check
 ```
+
+## Settings
+
+The variable `SCORES_FILE` gives the file of the scores, and its usual value is in `.env`.
 
 ## Secrets
 

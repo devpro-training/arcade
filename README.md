@@ -44,6 +44,7 @@ Tag                           | What the lesson adds
 `php-05-database`             | The scores and the accounts of the players in SQLite, with migrations and prepared questions
 `php-06-tests`                | PHPUnit, PHPStan and PHP CS Fixer behind one command, also in the pipeline
 `symfony-01-start`            | The pages again with Symfony: routes, templates in Twig, the profiler and an answer to each error
+`symfony-02-services`         | The table of scores behind an interface, with the services of Symfony, a command and a page
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 
