@@ -40,7 +40,7 @@ final class PlayedRoundRepository extends ServiceEntityRepository implements Sco
         $rounds = $this->createQueryBuilder('round')
             ->addSelect('player')
             ->innerJoin('round.player', 'player')
-            ->orderBy('round.points', 'DESC')
+            ->orderBy('round.points', \SortDirection::Descending)
             ->addOrderBy('round.id')
             ->setMaxResults($count)
             ->getQuery()

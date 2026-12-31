@@ -18,7 +18,7 @@ class Player implements UserInterface, PasswordAuthenticatedUserInterface
 
     /** @var Collection<int, PlayedRound> */
     #[ORM\OneToMany(targetEntity: PlayedRound::class, mappedBy: 'player')]
-    #[ORM\OrderBy(['id' => 'DESC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Descending])]
     private(set) Collection $rounds;
 
     #[ORM\Column(nullable: true)]
