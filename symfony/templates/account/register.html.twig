@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create an account, {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h2>Create an account</h2>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button>Create</button>
+    {{ form_end(form) }}
+{% endblock %}

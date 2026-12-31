@@ -1,0 +1,4 @@
+sign_out:
+    path: /sign-out
+    # refuses GET, because a link of another site can send it
+    methods: [POST]

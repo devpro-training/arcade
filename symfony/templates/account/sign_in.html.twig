@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sign in, {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h2>Sign in</h2>
+    <form method="post">
+        {% if error %}
+            <ul><li>{{ error.messageKey|trans(error.messageData, 'security') }}</li></ul>
+        {% endif %}
+        <label for="name">Name</label>
+        <input id="name" name="_username" value="{{ name }}" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="_password" autocomplete="current-password" required>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <button>Sign in</button>
+    </form>
+    <p><a href="{{ path('register') }}">Create an account</a></p>
+{% endblock %}

@@ -17,7 +17,6 @@ final class RoundEntryType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('player')
             ->add('maze', ChoiceType::class, [
                 'choices' => array_combine($this->mazes->names, $this->mazes->names),
                 'placeholder' => 'Choose a maze',

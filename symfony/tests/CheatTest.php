@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use Arcade\ScoreTable;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class CheatTest extends WebTestCase
 {
-    private const array ROUND = ['player' => 'ada', 'maze' => 'twins', 'moves' => 'DD', '_token' => 'csrf-token'];
+    use SignedInTrait;
+
+    private const array ROUND = ['maze' => 'twins', 'moves' => 'DD', '_token' => 'csrf-token'];
 
     public function testARoundThatIsNotOverIsRefused(): void
     {
@@ -18,9 +21,11 @@ final class CheatTest extends WebTestCase
         $this->assertRefused('This round is not over.');
     }
 
-    public function testAVisitorNeverChoosesThePoints(): void
+    #[TestWith(['points', '9999'])]
+    #[TestWith(['player', 'grace'])]
+    public function testAPlayerNeverChoosesThePointsOrTheName(string $field, string $value): void
     {
-        $this->send(['points' => '9999']);
+        $this->send([$field => $value]);
 
         $this->assertRefused('This form should not contain extra fields.');
     }
@@ -35,7 +40,7 @@ final class CheatTest extends WebTestCase
     /** @param array<string, string> $changes */
     private function send(array $changes, string $origin = 'http://localhost'): void
     {
-        self::createClient()->request('POST', '/play', ['round_entry' => [...self::ROUND, ...$changes]], server: ['HTTP_ORIGIN' => $origin]);
+        self::signedInAs('ada')->request('POST', '/play', ['round_entry' => [...self::ROUND, ...$changes]], server: ['HTTP_ORIGIN' => $origin]);
     }
 
     private function assertRefused(string $message): void

@@ -47,6 +47,7 @@ Tag                           | What the lesson adds
 `symfony-02-services`         | The table of scores behind an interface, with the services of Symfony, a command and a page
 `symfony-03-forms`            | A form that keeps the score of a round, with the rules for what a visitor sends
 `symfony-04-doctrine`         | The players and their rounds in a database with Doctrine, with migrations and a page for each player
+`symfony-05-security`         | An account for each player, a score only for the player who signed in, and a rule on who deletes a round
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

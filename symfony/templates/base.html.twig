@@ -7,7 +7,14 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<h1><a href="{{ path('mazes') }}">Arcade</a></h1>
+<header>
+    <h1><a href="{{ path('mazes') }}">Arcade</a></h1>
+    {% if app.user %}
+        <div class="account"><a href="{{ path('player', {name: app.user.name}) }}">{{ app.user.name }}</a> {{ logout_button('Sign out') }}</div>
+    {% else %}
+        <div class="account"><a href="{{ path('sign_in') }}">Sign in</a></div>
+    {% endif %}
+</header>
 <main>
     {% for message in app.flashes('notice') %}
         <div class="notice" role="status">{{ message }}</div>

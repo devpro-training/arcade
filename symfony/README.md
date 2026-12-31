@@ -9,6 +9,7 @@ The address of a page holds the moves of the round, so a round is a link.
 - `src/Cabinet.php` plays a round and keeps its score, for each entrance that needs it.
 - `src/Entity` holds the player and the round, `src/Repository` asks the database for them, and `src/Migrations` holds each change of its structure.
 - `src/Form` holds the form that sends a round and the rules of its fields, and `src/Validator` holds the rule of a finished round.
+- `src/Security` says who can delete a round, and `config/packages/security.yaml` says how a player signs in.
 - `src/Controller` answers the requests, `src/Command` answers the terminal, and `templates` holds the pages in Twig.
 - `config` holds the settings: `services.yaml` chooses the table of scores, and `packages/exceptions.yaml` gives the code 404 to an unknown maze.
 - `tests` asks for the pages as a browser does, with no server.
