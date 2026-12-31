@@ -33,7 +33,12 @@ jobs:
       working-directory: angular
 
   php-arcade:
-    name: PHP
+    name: PHP (${{ matrix.folder }})
+    strategy:
+      matrix:
+        folder:
+          - php
+          - symfony
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # runs in the official image, because the runner has an older PHP
@@ -42,7 +47,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: php
+        working-directory: ${{ matrix.folder }}
     env:
       # lets root run Composer with no question, because this image has no other user
       COMPOSER_ALLOW_SUPERUSER: "1"

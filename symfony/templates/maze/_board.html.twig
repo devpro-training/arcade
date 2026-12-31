@@ -1,0 +1,10 @@
+{% set looks = {'#': 'wall', '.': 'dot', 'c': 'cherry', 'G': 'ghost', ' ': 'floor'} %}
+{% set player = round.outcome.name == 'Caught' ? 'ghost' : 'player' %}
+<div class="board" style="--columns: {{ round.tiles|first|length }}" role="img" aria-label="Maze">
+    {% for line in round.tiles %}
+        {% set row = loop.index0 %}
+        {% for tile in line|split('') %}
+            <span class="{{ row == round.player.row and loop.index0 == round.player.column ? player : looks[tile] }}"></span>
+        {% endfor %}
+    {% endfor %}
+</div>

@@ -1,0 +1,36 @@
+# Arcade in Symfony
+
+This is the arcade written again with Symfony 8.2 and PHP 8.5.
+The address of a page holds the moves of the round, so a round is a link.
+
+## Content
+
+- `game` holds the rules of the maze, copied from [php](../php), and no file of it names Symfony.
+- `src/Controller` answers the requests, and `templates` holds the pages in Twig.
+- `config` holds the settings: `packages/exceptions.yaml` gives the code 404 to an unknown maze.
+- `tests` asks for the pages as a browser does, with no server.
+
+## Commands
+
+Install the libraries:
+
+```bash
+composer install
+```
+
+Start the arcade, then open <http://localhost:8080>:
+
+```bash
+php -S localhost:8080 -t public
+```
+
+Run all the checks, as the pipeline does:
+
+```bash
+composer check
+```
+
+## Secrets
+
+The files `.env`, `.env.dev` and `.env.test` are in Git, and they hold no secret.
+A real server gives its own `APP_SECRET` in a variable of its environment.

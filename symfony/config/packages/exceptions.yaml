@@ -1,0 +1,6 @@
+framework:
+    exceptions:
+        # says that the visitor made the mistake, and keeps the rules of the maze free of Symfony
+        Arcade\UnknownMaze:
+            status_code: 404
+            log_level: info

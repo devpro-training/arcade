@@ -14,8 +14,7 @@ Folder             | Application
 [dotnet](dotnet)   | The game and its rules, played in a terminal or with a web API
 [angular](angular) | The game in the browser
 [php](php)         | The game in a web page with no JavaScript, or in a terminal
-
-The path `symfony` comes with its first course.
+[symfony](symfony) | The game in a web page again, with the framework Symfony
 
 ## Lessons
 
@@ -23,7 +22,7 @@ Each lesson ends with a commit, and a tag marks it.
 The name of a tag has the path, the number and the subject of the lesson.
 
 Tag                           | What the lesson adds
-------------------------------|----------------------------------------------------------------
+------------------------------|--------------------------------------------------------------------------------------------------
 `dotnet-01-csharp-types`      | The rules of the maze, in a library
 `dotnet-02-csharp-linq-async` | Mazes in files, and a table of scores
 `dotnet-03-platform`          | Parts connected by dependency injection, and settings in a file
@@ -44,6 +43,7 @@ Tag                           | What the lesson adds
 `php-04-composer`             | Composer loads the classes, and Monolog writes the log behind the interface of PSR-3
 `php-05-database`             | The scores and the accounts of the players in SQLite, with migrations and prepared questions
 `php-06-tests`                | PHPUnit, PHPStan and PHP CS Fixer behind one command, also in the pipeline
+`symfony-01-start`            | The pages again with Symfony: routes, templates in Twig, the profiler and an answer to each error
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

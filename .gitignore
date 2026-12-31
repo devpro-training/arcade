@@ -22,6 +22,8 @@ dist/
 vendor/
 var/
 .phpunit.cache/
+# keeps the commands of Symfony, because .NET ignores each folder with this name
+!/symfony/bin/
 
 # Databases and logs
 *.db

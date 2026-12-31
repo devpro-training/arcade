@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ maze.name }}, {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h2>{{ maze.name }}: {{ round.score }} points</h2>
+
+    {{ include('maze/_board.html.twig') }}
+
+    <p>{{ round.outcome.message }}.</p>
+    <nav>
+        {% if round.outcome.name == 'Playing' %}
+            {% for direction in directions %}
+                <a href="{{ path('maze', {name: maze.name, moves: moves ~ direction.value}) }}">{{ direction.name }}</a>
+            {% endfor %}
+        {% else %}
+            <a href="{{ path('maze', {name: maze.name}) }}">Play again</a>
+        {% endif %}
+    </nav>
+{% endblock %}

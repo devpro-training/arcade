@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <p>Hello {{ player }}, choose a maze:</p>
+    <nav>
+        {% for name in names %}
+            <a href="{{ path('maze', {name: name}) }}">{{ name }}</a>
+        {% endfor %}
+    </nav>
+{% endblock %}
