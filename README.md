@@ -48,6 +48,7 @@ Tag                           | What the lesson adds
 `symfony-03-forms`            | A form that keeps the score of a round, with the rules for what a visitor sends
 `symfony-04-doctrine`         | The players and their rounds in a database with Doctrine, with migrations and a page for each player
 `symfony-05-security`         | An account for each player, a score only for the player who signed in, and a rule on who deletes a round
+`symfony-06-production`       | An image for production, logs in JSON with the story of each error, and a worker for the slow work
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

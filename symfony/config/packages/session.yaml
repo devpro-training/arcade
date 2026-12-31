@@ -1,0 +1,5 @@
+when@prod:
+    framework:
+        session:
+            # keeps the players signed in when a new container replaces the old one
+            save_path: '%kernel.share_dir%/sessions'

@@ -14,6 +14,9 @@ class PlayedRound
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     private(set) ?int $id = null;
 
+    #[ORM\Column(nullable: true)]
+    public ?\DateTimeImmutable $trophyAt = null;
+
     public function __construct(
         #[ORM\ManyToOne(inversedBy: 'rounds')]
         #[ORM\JoinColumn(nullable: false)]

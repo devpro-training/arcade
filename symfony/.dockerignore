@@ -1,0 +1,11 @@
+.git
+.env.local
+.env.*.local
+.phpunit.cache
+compose.yaml
+Dockerfile
+bin/phpunit
+phpunit.dist.xml
+tests
+var
+vendor

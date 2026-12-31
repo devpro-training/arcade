@@ -5,7 +5,7 @@
 {% block body %}
     <h2>{{ player.name }}: {{ player.rounds|length }} rounds</h2>
     {% for round in player.rounds %}
-        <p><a href="{{ path('maze', {name: round.maze, moves: round.moves}) }}">{{ round.points }} points in {{ round.maze }}</a>, {{ round.playedAt|date('j F Y') }}</p>
+        <p><a href="{{ path('maze', {name: round.maze, moves: round.moves}) }}">{{ round.points }} points in {{ round.maze }}</a>, {{ round.playedAt|date('j F Y') }}{% if round.trophyAt %}, with its trophy{% endif %}</p>
         {% if is_granted('ROUND_DELETE', round) %}
             <form method="post" action="{{ path('delete_round', {id: round.id}) }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">

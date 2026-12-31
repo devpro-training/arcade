@@ -1,0 +1,28 @@
+x-arcade: &arcade
+  image: arcade
+  build: .
+  env_file: .env.prod.local
+  environment:
+    DATABASE_URL: sqlite:////data/arcade.db
+    MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
+  volumes:
+    - data:/data
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *arcade
+    ports:
+      - "8080:8080"
+
+  worker:
+    <<: *arcade
+    # stops each hour, and Docker starts it again with a clean memory
+    command: php bin/console messenger:consume async --time-limit=3600
+    # asks the worker to finish, because the image of PHP has the signal of Apache, which a worker ignores
+    stop_signal: SIGTERM
+    healthcheck:
+      disable: true
+
+volumes:
+  data:
