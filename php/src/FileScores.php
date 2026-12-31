@@ -6,9 +6,7 @@ namespace Arcade;
 
 final class FileScores implements ScoreTable
 {
-    public function __construct(private readonly string $file)
-    {
-    }
+    public function __construct(private readonly string $file) {}
 
     public function add(Score $score): void
     {
@@ -20,7 +18,7 @@ final class FileScores implements ScoreTable
     {
         $table = new MemoryScores();
 
-        foreach (is_file($this->file) ? file($this->file) : [] as $line) {
+        foreach (is_file($this->file) ? file($this->file) ?: [] : [] as $line) {
             $table->add(new Score(...json_decode($line, associative: true)));
         }
 

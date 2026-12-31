@@ -9,8 +9,7 @@ final readonly class Position
     public function __construct(
         public int $row,
         public int $column,
-    ) {
-    }
+    ) {}
 
     public function next(Direction $direction): self
     {

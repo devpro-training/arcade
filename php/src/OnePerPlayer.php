@@ -6,9 +6,7 @@ namespace Arcade;
 
 final class OnePerPlayer implements ScoreTable
 {
-    public function __construct(private readonly ScoreTable $scores)
-    {
-    }
+    public function __construct(private readonly ScoreTable $scores) {}
 
     public function add(Score $score): void
     {

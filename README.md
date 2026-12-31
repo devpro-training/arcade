@@ -43,6 +43,7 @@ Tag                           | What the lesson adds
 `php-03-objects`              | Three mazes and a table of scores, with objects, an interface and one place for the errors
 `php-04-composer`             | Composer loads the classes, and Monolog writes the log behind the interface of PSR-3
 `php-05-database`             | The scores and the accounts of the players in SQLite, with migrations and prepared questions
+`php-06-tests`                | PHPUnit, PHPStan and PHP CS Fixer behind one command, also in the pipeline
 
 The code of a tag never changes, so a course always starts from the code that it was tested with.
 

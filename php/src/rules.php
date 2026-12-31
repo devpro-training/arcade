@@ -30,7 +30,8 @@ function play(Maze $maze, string $moves): Round
         }
 
         $score += POINTS[$tile] ?? 0;
-        $tiles[$player->row][$player->column] = ' ';
+        $row = substr_replace($tiles[$player->row], ' ', $player->column, length: 1);
+        $tiles = array_values(array_replace($tiles, [$player->row => $row]));
 
         if (dotsLeft($tiles) === 0) {
             $outcome = Outcome::Cleared;
@@ -47,7 +48,7 @@ function directions(string $moves): array
     return $moves
         |> strtoupper(...)
         |> str_split(...)
-        |> (fn (array $letters) => array_map(Direction::tryFrom(...), $letters))
+        |> (fn(array $letters) => array_map(Direction::tryFrom(...), $letters))
         |> array_filter(...)
         |> array_values(...);
 }

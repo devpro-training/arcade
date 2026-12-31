@@ -13,6 +13,5 @@ final readonly class Round
         public int $score,
         public int $dotsLeft,
         public Outcome $outcome,
-    ) {
-    }
+    ) {}
 }

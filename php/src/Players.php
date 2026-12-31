@@ -6,9 +6,7 @@ namespace Arcade;
 
 final class Players
 {
-    public function __construct(private readonly \PDO $database)
-    {
-    }
+    public function __construct(private readonly \PDO $database) {}
 
     /** Opens the account of a player, and creates it the first time. */
     public function enter(Player $player, #[\SensitiveParameter] string $password): void
@@ -17,7 +15,7 @@ final class Players
         $question->execute([$player->name]);
         $hash = $question->fetchColumn();
 
-        if ($hash === false) {
+        if (!is_string($hash)) {
             $this->create($player, $password);
         } elseif (!password_verify($password, $hash)) {
             throw new WrongPassword('This name has another password');

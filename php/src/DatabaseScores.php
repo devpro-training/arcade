@@ -8,9 +8,7 @@ final class DatabaseScores implements ScoreTable, RoundHistory
 {
     private const string COLUMNS = 'player, maze, points, moves, played_at AS playedAt';
 
-    public function __construct(private readonly \PDO $database)
-    {
-    }
+    public function __construct(private readonly \PDO $database) {}
 
     public function add(Score $score): void
     {
@@ -38,6 +36,6 @@ final class DatabaseScores implements ScoreTable, RoundHistory
         $question = $this->database->prepare('SELECT ' . self::COLUMNS . " FROM scores {$condition}");
         $question->execute($values);
 
-        return array_map(fn (array $row) => new Score(...$row), $question->fetchAll());
+        return array_map(fn(array $row) => new Score(...$row), array_values($question->fetchAll()));
     }
 }

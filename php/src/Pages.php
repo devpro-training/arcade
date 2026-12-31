@@ -14,8 +14,7 @@ final class Pages
         private readonly RoundHistory $history,
         private readonly Players $players,
         private readonly LoggerInterface $log,
-    ) {
-    }
+    ) {}
 
     public function answer(string $request): void
     {

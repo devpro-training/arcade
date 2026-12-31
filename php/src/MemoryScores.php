@@ -17,7 +17,7 @@ final class MemoryScores implements ScoreTable
     public function best(int $count): array
     {
         $scores = $this->scores;
-        usort($scores, fn (Score $one, Score $other) => $other->points <=> $one->points);
+        usort($scores, fn(Score $one, Score $other) => $other->points <=> $one->points);
 
         return array_slice($scores, 0, $count);
     }

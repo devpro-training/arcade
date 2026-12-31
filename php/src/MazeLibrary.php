@@ -7,9 +7,7 @@ namespace Arcade;
 final class MazeLibrary
 {
     /** @param array<string, list<string>> $mazes */
-    public function __construct(private readonly array $mazes)
-    {
-    }
+    public function __construct(private readonly array $mazes) {}
 
     /** @var list<string> */
     public array $names {

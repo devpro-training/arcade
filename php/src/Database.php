@@ -18,13 +18,17 @@ final class Database
     public static function migrate(\PDO $database): array
     {
         $database->exec('CREATE TABLE IF NOT EXISTS migrations (file TEXT PRIMARY KEY)');
-        $done = $database->query('SELECT file FROM migrations')->fetchAll(\PDO::FETCH_COLUMN);
-        $files = array_map(basename(...), glob(__DIR__ . '/../migrations/*.sql'));
-        $new = array_values(array_diff($files, $done));
+        $question = $database->prepare('SELECT file FROM migrations');
+        $question->execute();
+        $files = glob(__DIR__ . '/../migrations/*.sql') ?: throw new \RuntimeException('There is no migration');
+        $new = array_values(array_diff(array_map(basename(...), $files), $question->fetchAll(\PDO::FETCH_COLUMN)));
 
         foreach ($new as $file) {
+            $change = file_get_contents(__DIR__ . "/../migrations/{$file}")
+                ?: throw new \RuntimeException("The migration {$file} is empty");
+
             $database->beginTransaction();
-            $database->exec(file_get_contents(__DIR__ . "/../migrations/{$file}"));
+            $database->exec($change);
             $database->prepare('INSERT INTO migrations (file) VALUES (?)')->execute([$file]);
             $database->commit();
         }

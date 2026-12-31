@@ -31,3 +31,42 @@ jobs:
     uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
     with:
       working-directory: angular
+
+  php-arcade:
+    name: PHP
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # runs in the official image, because the runner has an older PHP
+    container:
+      image: php:8.5-cli@sha256:71fd4f9b2dfdc0d9398a8f5ee2318c71d94cbc5c21c4bb5f74e1d5e38732a807
+    defaults:
+      run:
+        shell: bash
+        working-directory: php
+    env:
+      # lets root run Composer with no question, because this image has no other user
+      COMPOSER_ALLOW_SUPERUSER: "1"
+      COMPOSER_VERSION: "2.11.4"
+      COMPOSER_SHA256: 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Composer
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends unzip
+          curl -fsSL "https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar" -o /tmp/composer
+          echo "${COMPOSER_SHA256}  /tmp/composer" | sha256sum --check
+          install -m 755 /tmp/composer /usr/local/bin/composer
+
+      - name: Install the libraries
+        run: composer install
+
+      - name: Check the style, the types and the tests
+        run: composer check
+
+      - name: Look for known vulnerabilities
+        run: composer audit

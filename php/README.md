@@ -23,8 +23,9 @@ The maze in a web page with no JavaScript, or in a terminal.
 - `templates` holds the pages.
 - `mazes.php` returns the mazes, with their names.
 - `play.php` is the game of the terminal.
-- `tests.php` checks the objects, and plays the rounds whose results are the same in [dotnet](../dotnet) and in [angular](../angular).
-- `web-tests.php` starts a server on the port 8090, and visits it as a browser does.
+- `tests` holds the tests of PHPUnit.
+  `RulesTest` plays the rounds whose results are the same in [dotnet](../dotnet) and in [angular](../angular), and `WebTest` starts a server on the port 8090.
+- `phpunit.xml`, `phpstan.neon` and `.php-cs-fixer.dist.php` configure the checks.
 
 ## Requirements
 
@@ -58,9 +59,15 @@ php play.php RRDDRR
 php play.php DDRRRR tunnel
 ```
 
-Run the tests:
+Run all the checks, as the pipeline does:
 
 ```bash
-php tests.php
-php web-tests.php
+composer check
+```
+
+Run the tests of the objects only, or repair the style:
+
+```bash
+vendor/bin/phpunit --testsuite unit
+composer fix
 ```
