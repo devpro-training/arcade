@@ -15,3 +15,7 @@ trim_trailing_whitespace = false
 
 [*.{cs,php}]
 indent_size = 4
+
+# follows the files that the recipes of Symfony write
+[symfony/**.yaml]
+indent_size = 4

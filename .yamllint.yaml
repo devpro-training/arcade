@@ -15,3 +15,10 @@ rules:
   indentation:
     spaces: 2
     indent-sequences: whatever
+    # keeps the format of the files that the recipes of Symfony write
+    ignore: &symfony-files
+      - /symfony/
+  comments:
+    ignore: *symfony-files
+  comments-indentation:
+    ignore: *symfony-files
